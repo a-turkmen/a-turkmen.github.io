@@ -196,40 +196,64 @@
         </div>
       </article>
 
-      <!-- PROJET 2 : VALHEIM OPTIPLEX (Avec Simulateur Horaire 24h) -->
+      <!-- PROJET 2 : VALHEIM OPTIPLEX (Avec Horloge Circulaire 24h Interactive) -->
       <article class="reveal rounded-3xl bg-slate-200/70 dark:bg-slate-900 border border-slate-300/80 dark:border-slate-800 overflow-hidden shadow-lg grid lg:grid-cols-12">
         <!-- Carte Visuelle Gauche Projet 2 -->
         <div class="lg:col-span-5 bg-gradient-to-br from-slate-800 to-indigo-950 text-white p-8 sm:p-10 flex flex-col justify-between order-2 lg:order-1">
-          <div class="space-y-5">
+          <div class="space-y-4">
             <div class="flex items-center justify-between">
-              <div class="text-4xl">🛡️</div>
+              <h4 class="text-lg font-bold">Horloge 24 heures</h4>
               <span id="valheim-status-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
-                ⚡ En ligne (18h00)
+                ⚡ En ligne
               </span>
             </div>
-            <h4 class="text-xl font-bold">Simulateur du cycle 24 heures</h4>
-            <p class="text-sm text-slate-300">
-              Déplacez le curseur pour tester le comportement énergétique du serveur selon l'heure :
-            </p>
 
-            <!-- Curseur Horaire Interactif -->
-            <div class="space-y-3 pt-1">
+            <!-- Horloge SVG 24h Interactive -->
+            <div class="flex flex-col items-center">
+              <svg id="valheim-clock" viewBox="0 0 220 220" class="w-48 h-48 cursor-pointer select-none drop-shadow-md">
+                <!-- Fond du cadran -->
+                <circle cx="110" cy="110" r="92" fill="#0f172a" stroke="#334155" stroke-width="2" />
+                
+                <!-- Moitié Gauche : 00h00 à 12h00 (Éteint - Gris ardoise) -->
+                <path d="M 110 110 L 110 22 A 88 88 0 0 0 110 198 Z" fill="#334155" opacity="0.65" />
+                
+                <!-- Moitié Droite : 12h00 à 00h00 (Actif - Vert émeraude) -->
+                <path d="M 110 110 L 110 22 A 88 88 0 0 1 110 198 Z" fill="#10b981" opacity="0.32" />
+
+                <!-- Graduations 24h -->
+                <g id="clock-ticks"></g>
+
+                <!-- Repères horaires clés -->
+                <text x="110" y="14" text-anchor="middle" fill="#cbd5e1" font-size="10" font-weight="700">00h</text>
+                <text x="210" y="113" text-anchor="middle" fill="#6ee7b7" font-size="10" font-weight="700">06h</text>
+                <text x="110" y="214" text-anchor="middle" fill="#6ee7b7" font-size="10" font-weight="700">12h</text>
+                <text x="11" y="113" text-anchor="middle" fill="#cbd5e1" font-size="10" font-weight="700">18h</text>
+
+                <!-- Labels zones -->
+                <text x="152" y="88" text-anchor="middle" fill="#a7f3d0" font-size="8.5" font-weight="700">⚡ ACTIF</text>
+                <text x="152" y="100" text-anchor="middle" fill="#a7f3d0" font-size="7.5">12h → 00h</text>
+                <text x="68" y="88" text-anchor="middle" fill="#94a3b8" font-size="8.5" font-weight="700">💤 VEILLE</text>
+                <text x="68" y="100" text-anchor="middle" fill="#94a3b8" font-size="7.5">00h → 12h</text>
+
+                <!-- Aiguille interactive -->
+                <g id="clock-hand" transform="rotate(270 110 110)">
+                  <line x1="110" y1="110" x2="110" y2="34" stroke="#34d399" stroke-width="3.5" stroke-linecap="round" />
+                  <circle cx="110" cy="34" r="5" fill="#10b981" stroke="#ffffff" stroke-width="1.5" />
+                </g>
+
+                <!-- Cercle central avec heure numérique -->
+                <circle cx="110" cy="110" r="28" fill="#1e293b" stroke="#475569" stroke-width="2" />
+                <text id="clock-center-time" x="110" y="114" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="800">18h00</text>
+              </svg>
+            </div>
+
+            <!-- Curseur Horaire Synchronisé -->
+            <div class="space-y-2">
               <input id="valheim-hour-slider" type="range" min="0" max="23" value="18" class="w-full accent-emerald-400 cursor-pointer" />
-              <div class="flex justify-between text-xs font-semibold">
-                <span class="text-slate-400">00h00 — 12h00 (Éteint)</span>
-                <span class="text-emerald-400">12h00 — 00h00 (Actif)</span>
-              </div>
-              <div class="w-full h-6 rounded-xl overflow-hidden flex text-[11px] font-bold">
-                <div class="w-1/2 bg-slate-700 flex items-center justify-center text-slate-300">💤 Veille totale (0 W)</div>
-                <div class="w-1/2 bg-brand-500 flex items-center justify-center text-white">⚡ Serveur actif</div>
-              </div>
               <p id="valheim-status-desc" class="text-xs text-emerald-200 bg-white/10 rounded-xl p-3">
                 À <strong>18h00</strong>, le serveur est actif et prêt pour les joueurs. Il s'éteindra automatiquement à minuit.
               </p>
             </div>
-          </div>
-          <div class="mt-6 pt-4 border-t border-white/15 text-xs text-slate-300">
-            Allumage automatique à midi via l'horloge interne et extinction propre à minuit.
           </div>
         </div>
 
@@ -355,7 +379,7 @@
 
   <!-- Fenêtre Modale "Coulisses du projet" -->
   <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 backdrop-blur-xs p-4">
-    <div class="bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl space-y-5 relative animate-fade-in">
+    <div class="bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl space-y-5 relative">
       <button type="button" onclick="closeModal()" aria-label="Fermer" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-slate-200 dark:bg-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700 transition">✕</button>
       <div id="modal-badge" class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-brand-100 text-brand-700 dark:bg-brand-500/15 dark:text-brand-300"></div>
       <h3 id="modal-title" class="text-2xl font-bold"></h3>
@@ -441,23 +465,80 @@
       batBar.className = 'bg-teal-500 h-full rounded-full transition-all duration-500';
     });
 
-    // 5. Simulateur Horaire 24h Valheim
+    // 5. Horloge Circulaire 24h Valheim
+    const ticksGroup = document.getElementById('clock-ticks');
+    for (let i = 0; i < 24; i++) {
+      const angle = i * 15;
+      const isMajor = i % 6 === 0;
+      const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+      line.setAttribute('x1', '110');
+      line.setAttribute('y1', isMajor ? '22' : '25');
+      line.setAttribute('x2', '110');
+      line.setAttribute('y2', '31');
+      line.setAttribute('stroke', isMajor ? '#f8fafc' : '#64748b');
+      line.setAttribute('stroke-width', isMajor ? '2' : '1.2');
+      line.setAttribute('transform', `rotate(${angle} 110 110)`);
+      ticksGroup.appendChild(line);
+    }
+
     const slider = document.getElementById('valheim-hour-slider');
+    const clockSvg = document.getElementById('valheim-clock');
+    const clockHand = document.getElementById('clock-hand');
+    const clockCenterTime = document.getElementById('clock-center-time');
     const badge = document.getElementById('valheim-status-badge');
     const desc = document.getElementById('valheim-status-desc');
 
-    slider.addEventListener('input', (e) => {
-      const h = parseInt(e.target.value, 10);
+    function updateClock(h) {
       const hourStr = String(h).padStart(2, '0') + 'h00';
+      // 00h en haut (0°), 06h à droite (90°), 12h en bas (180°), 18h à gauche (270°)
+      // Note : sur le cadran, la moitié droite (0° -> 180°) représente l'état actif et la moitié gauche (180° -> 360°) la veille
+      // Pour que l'aiguille pointe dans la bonne moitié visuelle : 12h->00h à droite (0° à 180°) et 00h->12h à gauche (180° à 360°)
+      const mappedAngle = h >= 12 ? (h - 12) * 15 : 180 + h * 15;
+      clockHand.setAttribute('transform', `rotate(${mappedAngle} 110 110)`);
+      clockCenterTime.textContent = hourStr;
+
+      const handLine = clockHand.querySelector('line');
+      const handDot = clockHand.querySelector('circle');
+
       if (h >= 12) {
+        handLine.setAttribute('stroke', '#34d399');
+        handDot.setAttribute('fill', '#10b981');
         badge.textContent = `⚡ En ligne (${hourStr})`;
         badge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30';
         desc.innerHTML = `À <strong>${hourStr}</strong>, le serveur est actif et prêt pour les joueurs. Il s'éteindra automatiquement à minuit.`;
       } else {
+        handLine.setAttribute('stroke', '#94a3b8');
+        handDot.setAttribute('fill', '#64748b');
         badge.textContent = `💤 Éteint — 0 W (${hourStr})`;
         badge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-slate-600/40 text-slate-300 border border-slate-400/30';
         desc.innerHTML = `À <strong>${hourStr}</strong>, le serveur est complètement éteint (0 W consommé). Il redémarrera seul à 12h00.`;
       }
+    }
+
+    // Adapter les repères du cadran pour correspondre à 12h en haut et 00h en bas
+    const svgTexts = clockSvg.querySelectorAll('text');
+    svgTexts[0].textContent = '12h'; // haut (0°)
+    svgTexts[1].textContent = '18h'; // droite (90°)
+    svgTexts[2].textContent = '00h'; // bas (180°)
+    svgTexts[3].textContent = '06h'; // gauche (270°)
+
+    updateClock(18);
+
+    slider.addEventListener('input', (e) => {
+      updateClock(parseInt(e.target.value, 10));
+    });
+
+    // Permet aussi de cliquer directement sur l'horloge SVG
+    clockSvg.addEventListener('click', (e) => {
+      const rect = clockSvg.getBoundingClientRect();
+      const x = e.clientX - rect.left - rect.width / 2;
+      const y = e.clientY - rect.top - rect.height / 2;
+      let deg = Math.atan2(y, x) * (180 / Math.PI) + 90;
+      if (deg < 0) deg += 360;
+      const step = Math.round(deg / 15) % 24;
+      const h = step < 12 ? step + 12 : step - 12;
+      slider.value = h;
+      updateClock(h);
     });
 
     // 6. Modale "Coulisses du projet"
