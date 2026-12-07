@@ -11,12 +11,23 @@
       theme: {
         extend: {
           colors: {
-            brand: {
-              50: '#ecfdf5',
-              100: '#d1fae5',
-              500: '#10b981',
-              600: '#059669',
-              700: '#047857',
+            sage: {
+              50: '#f4f9f6',
+              100: '#e2f1e8',
+              200: '#c5e3d2',
+              600: '#2f7a57',
+              700: '#235f43',
+              900: '#143828',
+            },
+            mist: {
+              100: '#e8eef8',
+              200: '#d2dff2',
+              800: '#243656',
+            },
+            aqua: {
+              100: '#e3f4f4',
+              200: '#c7e9e9',
+              800: '#1c4d4f',
             }
           }
         }
@@ -28,19 +39,19 @@
     body { font-family: 'Inter', sans-serif; }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300">
+<body class="bg-stone-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300">
 
   <!-- Navigation -->
-  <nav class="sticky top-0 z-50 backdrop-blur-md bg-white/80 dark:bg-slate-950/80 border-b border-slate-200 dark:border-slate-800">
+  <nav class="sticky top-0 z-50 backdrop-blur-md bg-stone-50/85 dark:bg-slate-950/85 border-b border-stone-200/80 dark:border-slate-800">
     <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
-      <a href="#" class="font-extrabold text-lg tracking-tight flex items-center gap-2.5">
-        <span class="w-3 h-3 rounded-full bg-brand-500 inline-block shadow-sm shadow-brand-500/50"></span>
+      <a href="#" class="font-extrabold text-lg tracking-tight flex items-center gap-2.5 text-slate-900 dark:text-white">
+        <span class="w-3 h-3 rounded-full bg-sage-600 inline-block"></span>
         <span>Alihan T.</span>
       </a>
-      <div class="flex items-center gap-6 text-sm font-medium">
-        <a href="#projets" class="hover:text-brand-600 dark:hover:text-brand-500 transition">Projets</a>
-        <a href="#apropos" class="hover:text-brand-600 dark:hover:text-brand-500 transition">Démarche</a>
-        <button id="theme-toggle" aria-label="Changer de thème" title="Mode clair / Mode sombre économe" class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+      <div class="flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
+        <a href="#projets" class="hover:text-sage-700 dark:hover:text-emerald-300 transition">Projets</a>
+        <a href="#apropos" class="hover:text-sage-700 dark:hover:text-emerald-300 transition">Démarche</a>
+        <button id="theme-toggle" aria-label="Changer de thème" title="Mode clair / Mode sombre économe" class="p-2 rounded-xl bg-stone-200/70 dark:bg-slate-800 hover:bg-stone-300/70 dark:hover:bg-slate-700 transition">
           <span id="theme-icon">🌙</span>
         </button>
       </div>
@@ -51,51 +62,51 @@
   <header class="relative overflow-hidden py-20 lg:py-28">
     <div class="max-w-6xl mx-auto px-6 grid lg:grid-cols-12 gap-12 items-center">
       <div class="lg:col-span-7 space-y-6">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-brand-100 text-brand-700 dark:bg-brand-500/10 dark:text-brand-400 border border-brand-500/20">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-sage-100 text-sage-700 dark:bg-emerald-950/70 dark:text-emerald-300 border border-sage-200 dark:border-emerald-800/60">
           🌱 Informatique Durable & Infrastructure Réseau
         </div>
-        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
-          Donner une seconde vie au matériel grâce au <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-500 to-teal-400">numérique responsable</span>.
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight text-slate-900 dark:text-white">
+          Donner une seconde vie au matériel grâce au <span class="text-sage-600 dark:text-emerald-300">numérique responsable</span>.
         </h1>
         <p class="text-lg text-slate-600 dark:text-slate-400 leading-relaxed max-w-2xl">
           Étudiant en <strong>BUT3 Réseaux & Télécommunications</strong>, je transforme d'anciens ordinateurs destinés au rebut en outils performants, autonomes et sobres en énergie.
         </p>
         <div class="flex flex-wrap gap-4 pt-2">
-          <a href="#projets" class="px-6 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold shadow-lg shadow-brand-500/25 transition">
+          <a href="#projets" class="px-6 py-3 rounded-xl bg-sage-700 hover:bg-sage-600 text-white font-semibold shadow-sm transition">
             Découvrir mes réalisations
           </a>
-          <a href="https://github.com/a-turkmen" target="_blank" rel="noopener" class="px-6 py-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 hover:border-brand-500 font-semibold transition">
+          <a href="https://github.com/a-turkmen" target="_blank" rel="noopener" class="px-6 py-3 rounded-xl bg-white dark:bg-slate-900 border border-stone-300 dark:border-slate-700 hover:border-sage-600 font-semibold transition">
             Profil GitHub ↗
           </a>
         </div>
       </div>
 
-      <!-- Visuel Synthèse Chiffres Clés -->
+      <!-- Visuel Synthèse Chiffres Clés Pastel -->
       <div class="lg:col-span-5">
-        <div class="bg-white dark:bg-slate-900 rounded-3xl p-8 border border-slate-200 dark:border-slate-800 shadow-xl space-y-6">
+        <div class="bg-white dark:bg-slate-900 rounded-3xl p-8 border border-stone-200 dark:border-slate-800 shadow-sm space-y-6">
           <div class="flex items-center justify-between">
-            <h2 class="text-sm font-bold uppercase tracking-wider text-slate-400">Impact concret</h2>
-            <span class="text-xs font-medium text-brand-600 dark:text-brand-400 bg-brand-50 dark:bg-brand-500/10 px-2.5 py-0.5 rounded-full">Green IT</span>
+            <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400">Impact concret</h2>
+            <span class="text-xs font-semibold text-sage-700 dark:text-emerald-300 bg-sage-100 dark:bg-emerald-950/70 px-3 py-0.5 rounded-full">Green IT</span>
           </div>
           <div class="grid grid-cols-2 gap-4">
-            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60">
-              <div class="text-3xl font-extrabold text-brand-500">2 PC</div>
-              <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">Sauvés du recyclage et remis en service</div>
+            <div class="p-4 rounded-2xl bg-sage-50 dark:bg-emerald-950/30 border border-sage-100 dark:border-emerald-900/40">
+              <div class="text-3xl font-extrabold text-sage-700 dark:text-emerald-300">2 PC</div>
+              <div class="text-xs text-slate-600 dark:text-slate-400 mt-1">Sauvés du recyclage et remis en service</div>
             </div>
-            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60">
-              <div class="text-3xl font-extrabold text-teal-500">-50 %</div>
-              <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">D'électricité consommée sur mon serveur</div>
+            <div class="p-4 rounded-2xl bg-aqua-100/60 dark:bg-teal-950/30 border border-aqua-200/70 dark:border-teal-900/40">
+              <div class="text-3xl font-extrabold text-aqua-800 dark:text-teal-300">-50 %</div>
+              <div class="text-xs text-slate-600 dark:text-slate-400 mt-1">D'électricité consommée sur mon serveur</div>
             </div>
-            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60">
-              <div class="text-3xl font-extrabold text-amber-500">~6 h</div>
-              <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">D'autonomie en cours sur un PC de 2017</div>
+            <div class="p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/25 border border-amber-200/70 dark:border-amber-900/40">
+              <div class="text-3xl font-extrabold text-amber-800 dark:text-amber-300">~6 h</div>
+              <div class="text-xs text-slate-600 dark:text-slate-400 mt-1">D'autonomie en cours sur un PC de 2017</div>
             </div>
-            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60">
-              <div class="text-3xl font-extrabold text-indigo-500">~25 %</div>
-              <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">De publicités et traqueurs bloqués à la source</div>
+            <div class="p-4 rounded-2xl bg-mist-100/70 dark:bg-indigo-950/30 border border-mist-200/70 dark:border-indigo-900/40">
+              <div class="text-3xl font-extrabold text-mist-800 dark:text-indigo-300">~25 %</div>
+              <div class="text-xs text-slate-600 dark:text-slate-400 mt-1">De publicités et traqueurs bloqués</div>
             </div>
           </div>
-          <div class="pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs text-slate-500">
+          <div class="pt-2 border-t border-stone-100 dark:border-slate-800 flex items-center justify-between text-xs text-slate-500">
             <span>💻 Matériel reconditionné</span>
             <span>➔</span>
             <span>🐧 Optimisation Linux</span>
@@ -108,24 +119,24 @@
   </header>
 
   <!-- Section Projets -->
-  <section id="projets" class="py-20 bg-white dark:bg-slate-900/50 border-y border-slate-200 dark:border-slate-800">
+  <section id="projets" class="py-20 bg-white dark:bg-slate-900/40 border-y border-stone-200/80 dark:border-slate-800">
     <div class="max-w-6xl mx-auto px-6 space-y-16">
       <div class="max-w-2xl">
-        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Trois réalisations concrètes, un même fil conducteur</h2>
+        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">Trois réalisations concrètes, un même fil conducteur</h2>
         <p class="text-slate-600 dark:text-slate-400 mt-3 text-lg">
           Comment allier performance, protection de la vie privée et écologie en tirant le meilleur parti de chaque équipement.
         </p>
       </div>
 
-      <!-- PROJET 1 : LENOVO -->
-      <article class="rounded-3xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-lg grid lg:grid-cols-12">
+      <!-- PROJET 1 : LENOVO (Pastel Sauge) -->
+      <article class="rounded-3xl bg-stone-50/70 dark:bg-slate-900 border border-stone-200 dark:border-slate-800 overflow-hidden shadow-sm grid lg:grid-cols-12">
         <div class="lg:col-span-7 p-8 sm:p-10 space-y-6">
           <div class="flex flex-wrap gap-2">
-            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 dark:bg-emerald-500/15 dark:text-emerald-300">Green IT</span>
-            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-blue-100 text-blue-800 dark:bg-blue-500/15 dark:text-blue-300">Mobilité Étudiante</span>
-            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-800 dark:bg-amber-500/15 dark:text-amber-300">Optimisation Batterie</span>
+            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-sage-100 text-sage-700 dark:bg-emerald-950 dark:text-emerald-300">Green IT</span>
+            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-300">Mobilité Étudiante</span>
+            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300">Optimisation Batterie</span>
           </div>
-          <h3 class="text-2xl sm:text-3xl font-bold">Rénovation d'un PC portable Lenovo IdeaPad 320 (2017)</h3>
+          <h3 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">Rénovation d'un PC portable Lenovo IdeaPad 320 (2017)</h3>
           <p class="text-slate-600 dark:text-slate-400 leading-relaxed">
             Plutôt que d'acheter un ordinateur neuf pour mes cours à l'université, j'ai modernisé mon PC vieux de près de 10 ans : remplacement du disque dur par un SSD rapide, passage à 8 Go de mémoire vive, installation d'une batterie haute capacité et coupure matérielle de la puce graphique énergivore inutile en prise de notes.
           </p>
@@ -133,159 +144,159 @@
           <!-- Comparatif Avant / Après Visuel -->
           <div class="space-y-3 pt-2">
             <div>
-              <div class="flex justify-between text-xs font-semibold mb-1">
+              <div class="flex justify-between text-xs font-semibold mb-1.5">
                 <span>Démarrage du système</span>
-                <span class="text-brand-600 dark:text-brand-400">45 sec ➔ 12 sec (4x plus rapide)</span>
+                <span class="text-sage-700 dark:text-emerald-300">45 sec ➔ 12 sec (4x plus rapide)</span>
               </div>
-              <div class="w-full h-2.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
-                <div class="bg-brand-500 h-full rounded-full" style="width: 85%"></div>
+              <div class="w-full h-2.5 bg-stone-200 dark:bg-slate-800 rounded-full overflow-hidden">
+                <div class="bg-sage-600 dark:bg-emerald-400 h-full rounded-full" style="width: 85%"></div>
               </div>
             </div>
             <div>
-              <div class="flex justify-between text-xs font-semibold mb-1">
+              <div class="flex justify-between text-xs font-semibold mb-1.5">
                 <span>Consommation électrique sur batterie</span>
-                <span class="text-brand-600 dark:text-brand-400">Chute entre 4 W et 8 W (~6h d'autonomie)</span>
+                <span class="text-sage-700 dark:text-emerald-300">Chute entre 4 W et 8 W (~6h d'autonomie)</span>
               </div>
-              <div class="w-full h-2.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
-                <div class="bg-teal-500 h-full rounded-full" style="width: 90%"></div>
+              <div class="w-full h-2.5 bg-stone-200 dark:bg-slate-800 rounded-full overflow-hidden">
+                <div class="bg-teal-500/80 dark:bg-teal-300 h-full rounded-full" style="width: 90%"></div>
               </div>
             </div>
           </div>
 
           <div class="pt-4">
-            <a href="https://github.com/a-turkmen/lenovo-ideapad-320-linux-upgrade" target="_blank" rel="noopener" class="inline-flex items-center gap-2 font-semibold text-brand-600 dark:text-brand-400 hover:underline">
+            <a href="https://github.com/a-turkmen/lenovo-ideapad-320-linux-upgrade" target="_blank" rel="noopener" class="inline-flex items-center gap-2 font-semibold text-sage-700 dark:text-emerald-300 hover:underline">
               Voir la documentation technique et le guide sur GitHub <span>→</span>
             </a>
           </div>
         </div>
 
-        <!-- Carte Visuelle Droite Projet 1 -->
-        <div class="lg:col-span-5 bg-gradient-to-br from-emerald-600 to-teal-800 text-white p-8 sm:p-10 flex flex-col justify-between">
+        <!-- Carte Visuelle Pastel Sauge -->
+        <div class="lg:col-span-5 bg-sage-100/90 dark:bg-emerald-950/50 text-slate-800 dark:text-slate-100 p-8 sm:p-10 flex flex-col justify-between border-t lg:border-t-0 lg:border-l border-sage-200/80 dark:border-emerald-900/50">
           <div class="space-y-4">
-            <div class="text-4xl">💻</div>
-            <h4 class="text-xl font-bold">Ce qui a été transformé</h4>
-            <ul class="space-y-3 text-sm text-emerald-50">
-              <li class="flex items-start gap-2"><span>✓</span><span><strong>Stockage SSD :</strong> Ouverture instantanée des logiciels de cours.</span></li>
-              <li class="flex items-start gap-2"><span>✓</span><span><strong>Mémoire 8 Go :</strong> Navigation fluide sans ralentissements.</span></li>
-              <li class="flex items-start gap-2"><span>✓</span><span><strong>Système léger (Debian 13) :</strong> Zéro logiciel inutile en arrière-plan.</span></li>
-              <li class="flex items-start gap-2"><span>✓</span><span><strong>Coupure carte graphique dédiée :</strong> Économie massive d'énergie en amphi.</span></li>
+            <div class="w-12 h-12 rounded-2xl bg-white/80 dark:bg-slate-900/60 flex items-center justify-center text-2xl shadow-xs">💻</div>
+            <h4 class="text-xl font-bold text-sage-900 dark:text-emerald-200">Ce qui a été transformé</h4>
+            <ul class="space-y-3 text-sm text-slate-700 dark:text-slate-300">
+              <li class="flex items-start gap-2.5"><span class="text-sage-700 dark:text-emerald-300 font-bold">✓</span><span><strong>Stockage SSD :</strong> Ouverture instantanée des logiciels de cours.</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-sage-700 dark:text-emerald-300 font-bold">✓</span><span><strong>Mémoire 8 Go :</strong> Navigation fluide sans ralentissements.</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-sage-700 dark:text-emerald-300 font-bold">✓</span><span><strong>Système léger (Debian 13) :</strong> Zéro logiciel inutile en arrière-plan.</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-sage-700 dark:text-emerald-300 font-bold">✓</span><span><strong>Coupure carte graphique dédiée :</strong> Économie massive d'énergie en amphi.</span></li>
             </ul>
           </div>
-          <div class="mt-8 pt-6 border-t border-white/20 text-xs text-emerald-100">
+          <div class="mt-8 pt-6 border-t border-sage-200 dark:border-emerald-900/60 text-xs text-sage-900/80 dark:text-emerald-200/80 font-medium">
             Résultat : Une matinée entière de cours sans avoir besoin d'une prise électrique.
           </div>
         </div>
       </article>
 
-      <!-- PROJET 2 : VALHEIM OPTIPLEX -->
-      <article class="rounded-3xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-lg grid lg:grid-cols-12">
-        <!-- Carte Visuelle Gauche Projet 2 -->
-        <div class="lg:col-span-5 bg-gradient-to-br from-slate-800 to-indigo-950 text-white p-8 sm:p-10 flex flex-col justify-between order-2 lg:order-1">
+      <!-- PROJET 2 : VALHEIM OPTIPLEX (Pastel Bleu Brume / Lavande) -->
+      <article class="rounded-3xl bg-stone-50/70 dark:bg-slate-900 border border-stone-200 dark:border-slate-800 overflow-hidden shadow-sm grid lg:grid-cols-12">
+        <!-- Carte Visuelle Pastel Bleu Brume -->
+        <div class="lg:col-span-5 bg-mist-100/90 dark:bg-indigo-950/45 text-slate-800 dark:text-slate-100 p-8 sm:p-10 flex flex-col justify-between order-2 lg:order-1 border-t lg:border-t-0 lg:border-r border-mist-200/80 dark:border-indigo-900/50">
           <div class="space-y-5">
-            <div class="text-4xl">🛡️</div>
-            <h4 class="text-xl font-bold">Cycle intelligent de 24 heures</h4>
-            <p class="text-sm text-slate-300">
+            <div class="w-12 h-12 rounded-2xl bg-white/80 dark:bg-slate-900/60 flex items-center justify-center text-2xl shadow-xs">🛡️</div>
+            <h4 class="text-xl font-bold text-mist-800 dark:text-indigo-200">Cycle intelligent de 24 heures</h4>
+            <p class="text-sm text-slate-700 dark:text-slate-300">
               Un serveur personnel n'a pas besoin de tourner quand tout le monde dort ou est en cours.
             </p>
-            <!-- Frise 24h Visuelle -->
+            <!-- Frise 24h Visuelle Pastel -->
             <div class="space-y-2 pt-2">
               <div class="flex justify-between text-xs font-semibold">
-                <span class="text-slate-400">00h00 — 12h00 (Éteint)</span>
-                <span class="text-emerald-400">12h00 — 00h00 (Actif)</span>
+                <span class="text-slate-500 dark:text-slate-400">00h00 — 12h00 (Éteint)</span>
+                <span class="text-sage-700 dark:text-emerald-300">12h00 — 00h00 (Actif)</span>
               </div>
-              <div class="w-full h-6 rounded-xl overflow-hidden flex text-[11px] font-bold">
-                <div class="w-1/2 bg-slate-700 flex items-center justify-center text-slate-300">💤 Veille totale (0 W)</div>
-                <div class="w-1/2 bg-brand-500 flex items-center justify-center text-white">⚡ Serveur en ligne</div>
+              <div class="w-full h-7 rounded-xl overflow-hidden flex text-[11px] font-bold border border-mist-200 dark:border-slate-700">
+                <div class="w-1/2 bg-white/80 dark:bg-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-300">💤 Veille totale (0 W)</div>
+                <div class="w-1/2 bg-sage-200 dark:bg-emerald-800/80 flex items-center justify-center text-sage-900 dark:text-emerald-100">⚡ Serveur en ligne</div>
               </div>
             </div>
           </div>
-          <div class="mt-8 pt-6 border-t border-white/15 text-xs text-slate-300">
+          <div class="mt-8 pt-6 border-t border-mist-200 dark:border-indigo-900/60 text-xs text-mist-800/80 dark:text-indigo-200/80 font-medium">
             Allumage automatique à midi via l'horloge interne et extinction propre à minuit avec sauvegarde automatique.
           </div>
         </div>
 
         <div class="lg:col-span-7 p-8 sm:p-10 space-y-6 order-1 lg:order-2">
           <div class="flex flex-wrap gap-2">
-            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-purple-100 text-purple-800 dark:bg-purple-500/15 dark:text-purple-300">Recyclage Universitaire</span>
-            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-indigo-100 text-indigo-800 dark:bg-indigo-500/15 dark:text-indigo-300">Auto-hébergement</span>
-            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-rose-100 text-rose-800 dark:bg-rose-500/15 dark:text-rose-300">Sécurité Réseau</span>
+            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-purple-100 text-purple-800 dark:bg-purple-950 dark:text-purple-300">Recyclage Universitaire</span>
+            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-mist-100 text-mist-800 dark:bg-indigo-950 dark:text-indigo-300">Auto-hébergement</span>
+            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300">Sécurité Réseau</span>
           </div>
-          <h3 class="text-2xl sm:text-3xl font-bold">Serveur de jeu économe sur Dell OptiPlex 3020 recyclé</h3>
+          <h3 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">Serveur de jeu économe sur Dell OptiPlex 3020 recyclé</h3>
           <p class="text-slate-600 dark:text-slate-400 leading-relaxed">
             Récupéré lors d'une opération de recyclage informatique organisée par mon département <strong>BUT Réseaux & Télécoms</strong>, cet ancien PC de salle de TP de 2014 héberge désormais un monde multijoueur privé (Valheim) pour mon groupe d'amis, accessible depuis Internet de façon sécurisée.
           </p>
 
           <div class="grid sm:grid-cols-3 gap-4 pt-2">
-            <div class="p-4 rounded-2xl bg-white dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+            <div class="p-4 rounded-2xl bg-white dark:bg-slate-800/60 border border-stone-200/80 dark:border-slate-700">
               <div class="font-bold text-sm">♻️ Zéro gaspillage</div>
               <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Ancien poste de TP revalorisé au lieu d'être jeté.</p>
             </div>
-            <div class="p-4 rounded-2xl bg-white dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+            <div class="p-4 rounded-2xl bg-white dark:bg-slate-800/60 border border-stone-200/80 dark:border-slate-700">
               <div class="font-bold text-sm">🔒 Réseau protégé</div>
               <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Pare-feu strict : seul le jeu est accessible de l'extérieur.</p>
             </div>
-            <div class="p-4 rounded-2xl bg-white dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+            <div class="p-4 rounded-2xl bg-white dark:bg-slate-800/60 border border-stone-200/80 dark:border-slate-700">
               <div class="font-bold text-sm">⚡ -50 % d'énergie</div>
               <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Coupure automatique 12 heures par jour la nuit et le matin.</p>
             </div>
           </div>
 
           <div class="pt-4">
-            <a href="https://github.com/a-turkmen/valheim-optiplex-server" target="_blank" rel="noopener" class="inline-flex items-center gap-2 font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">
+            <a href="https://github.com/a-turkmen/valheim-optiplex-server" target="_blank" rel="noopener" class="inline-flex items-center gap-2 font-semibold text-mist-800 dark:text-indigo-300 hover:underline">
               Explorer l'architecture et les scripts sur GitHub <span>→</span>
             </a>
           </div>
         </div>
       </article>
 
-      <!-- PROJET 3 : ADGUARD HOME -->
-      <article class="rounded-3xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-lg grid lg:grid-cols-12">
+      <!-- PROJET 3 : ADGUARD HOME (Pastel Menthe / Eau) -->
+      <article class="rounded-3xl bg-stone-50/70 dark:bg-slate-900 border border-stone-200 dark:border-slate-800 overflow-hidden shadow-sm grid lg:grid-cols-12">
         <div class="lg:col-span-7 p-8 sm:p-10 space-y-6">
           <div class="flex flex-wrap gap-2">
-            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-teal-100 text-teal-800 dark:bg-teal-500/15 dark:text-teal-300">Sobriété Numérique</span>
-            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-cyan-100 text-cyan-800 dark:bg-cyan-500/15 dark:text-cyan-300">Vie Privée</span>
-            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 dark:bg-emerald-500/15 dark:text-emerald-300">Mutualisation Serveur</span>
+            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-aqua-100 text-aqua-800 dark:bg-teal-950 dark:text-teal-300">Sobriété Numérique</span>
+            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-300">Vie Privée</span>
+            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-sage-100 text-sage-700 dark:bg-emerald-950 dark:text-emerald-300">Mutualisation Serveur</span>
           </div>
-          <h3 class="text-2xl sm:text-3xl font-bold">Bouclier anti-publicités & traqueurs réseau (AdGuard Home)</h3>
+          <h3 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">Bouclier anti-publicités & traqueurs réseau (AdGuard Home)</h3>
           <p class="text-slate-600 dark:text-slate-400 leading-relaxed">
             Afin de rentabiliser pleinement les ressources du Dell OptiPlex recyclé, j'y ai déployé <strong>AdGuard Home</strong> : un filtre centralisé à l'entrée du réseau domestique qui bloque automatiquement les publicités intrusives, les pisteurs commerciaux et les sites malveillants pour tous les appareils connectés (téléphones, PC, TV), sans aucune installation requise sur chaque écran.
           </p>
 
-          <!-- Barre visuelle impact données -->
+          <!-- Barre visuelle impact données Pastel -->
           <div class="space-y-2 pt-2">
             <div class="flex justify-between text-xs font-semibold">
               <span>Trafic web filtré à l'échelle du foyer</span>
-              <span class="text-teal-600 dark:text-teal-400">~25 % de requêtes publicitaires bloquées</span>
+              <span class="text-aqua-800 dark:text-teal-300">~25 % de requêtes publicitaires bloquées</span>
             </div>
-            <div class="w-full h-2.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden flex">
-              <div class="bg-brand-500 h-full" style="width: 75%" title="Contenu utile"></div>
-              <div class="bg-rose-500 h-full" style="width: 25%" title="Publicités et traqueurs bloqués"></div>
+            <div class="w-full h-2.5 bg-stone-200 dark:bg-slate-800 rounded-full overflow-hidden flex">
+              <div class="bg-sage-600 dark:bg-emerald-400 h-full" style="width: 75%" title="Contenu utile"></div>
+              <div class="bg-rose-400 dark:bg-rose-400/80 h-full" style="width: 25%" title="Publicités et traqueurs bloqués"></div>
             </div>
-            <div class="flex justify-between text-[11px] text-slate-400">
+            <div class="flex justify-between text-[11px] text-slate-500">
               <span>🟢 Contenu légitime chargé plus vite</span>
               <span>🔴 Publicités & pisteurs bloqués avant téléchargement</span>
             </div>
           </div>
 
           <div class="pt-4">
-            <a href="https://github.com/a-turkmen" target="_blank" rel="noopener" class="inline-flex items-center gap-2 font-semibold text-teal-600 dark:text-teal-400 hover:underline">
+            <a href="https://github.com/a-turkmen" target="_blank" rel="noopener" class="inline-flex items-center gap-2 font-semibold text-aqua-800 dark:text-teal-300 hover:underline">
               Découvrir mes configurations réseau sur GitHub <span>→</span>
             </a>
           </div>
         </div>
 
-        <!-- Carte Visuelle Droite Projet 3 -->
-        <div class="lg:col-span-5 bg-gradient-to-br from-teal-700 to-cyan-900 text-white p-8 sm:p-10 flex flex-col justify-between">
+        <!-- Carte Visuelle Pastel Eau -->
+        <div class="lg:col-span-5 bg-aqua-100/90 dark:bg-teal-950/45 text-slate-800 dark:text-slate-100 p-8 sm:p-10 flex flex-col justify-between border-t lg:border-t-0 lg:border-l border-aqua-200/80 dark:border-teal-900/50">
           <div class="space-y-4">
-            <div class="text-4xl">🌐</div>
-            <h4 class="text-xl font-bold">Pourquoi c'est aussi du Green IT ?</h4>
-            <ul class="space-y-3 text-sm text-teal-50">
-              <li class="flex items-start gap-2"><span>✓</span><span><strong>Moins de données inutiles :</strong> Les bannières et vidéos publicitaires ne sont jamais téléchargées.</span></li>
-              <li class="flex items-start gap-2"><span>✓</span><span><strong>Navigation accélérée :</strong> Les pages web s'affichent plus vite et sollicitent moins la batterie des smartphones.</span></li>
-              <li class="flex items-start gap-2"><span>✓</span><span><strong>Protection universelle :</strong> Tous les appareils du réseau sont protégés en une seule configuration.</span></li>
+            <div class="w-12 h-12 rounded-2xl bg-white/80 dark:bg-slate-900/60 flex items-center justify-center text-2xl shadow-xs">🌐</div>
+            <h4 class="text-xl font-bold text-aqua-800 dark:text-teal-200">Pourquoi c'est aussi du Green IT ?</h4>
+            <ul class="space-y-3 text-sm text-slate-700 dark:text-slate-300">
+              <li class="flex items-start gap-2.5"><span class="text-aqua-800 dark:text-teal-300 font-bold">✓</span><span><strong>Moins de données inutiles :</strong> Les bannières et vidéos publicitaires ne sont jamais téléchargées.</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-aqua-800 dark:text-teal-300 font-bold">✓</span><span><strong>Navigation accélérée :</strong> Les pages web s'affichent plus vite et sollicitent moins la batterie des smartphones.</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-aqua-800 dark:text-teal-300 font-bold">✓</span><span><strong>Protection universelle :</strong> Tous les appareils du réseau sont protégés en une seule configuration.</span></li>
             </ul>
           </div>
-          <div class="mt-8 pt-6 border-t border-white/20 text-xs text-teal-100">
+          <div class="mt-8 pt-6 border-t border-aqua-200 dark:border-teal-900/60 text-xs text-aqua-800/80 dark:text-teal-200/80 font-medium">
             Mutualisation intelligente : un seul PC recyclé assure plusieurs services utiles.
           </div>
         </div>
@@ -296,25 +307,25 @@
   <!-- Section À Propos & Éco-conception -->
   <section id="apropos" class="py-20">
     <div class="max-w-4xl mx-auto px-6 text-center space-y-6">
-      <h2 class="text-3xl font-extrabold">À propos de ma démarche</h2>
+      <h2 class="text-3xl font-extrabold text-slate-900 dark:text-white">À propos de ma démarche</h2>
       <p class="text-lg text-slate-600 dark:text-slate-400 leading-relaxed">
         En 3ᵉ année de <strong>BUT Réseaux & Télécommunications</strong>, je suis convaincu que les métiers de l'infrastructure numérique doivent intégrer la sobriété matérielle et énergétique. Mon objectif : concevoir des systèmes fiables, sécurisés et durables en tirant le meilleur parti de chaque équipement.
       </p>
 
       <!-- Encart subtil Communication / Éco-conception du site -->
-      <div class="max-w-2xl mx-auto mt-8 p-5 rounded-2xl bg-brand-50/70 dark:bg-brand-500/5 border border-brand-500/20 text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-        <strong class="text-brand-700 dark:text-brand-400">🌿 Note d'éco-conception :</strong> Ce portfolio applique les mêmes principes que mes projets. Construit sans images lourdes ni vidéos superflues (&lt; 25 Ko), il associe une palette verte dédiée au <em>Green IT</em>, une typographie à haute lisibilité et un mode sombre permettant de réduire la consommation des écrans OLED.
+      <div class="max-w-2xl mx-auto mt-8 p-5 rounded-2xl bg-sage-100/70 dark:bg-emerald-950/30 border border-sage-200 dark:border-emerald-900/50 text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
+        <strong class="text-sage-700 dark:text-emerald-300">🌿 Note d'éco-conception :</strong> Ce portfolio applique les mêmes principes que mes projets. Construit sans images lourdes ni vidéos superflues (&lt; 25 Ko), il associe une palette pastel douce dédiée au <em>Green IT</em>, une typographie à haute lisibilité et un mode sombre permettant de réduire la consommation des écrans OLED.
       </div>
 
       <div class="pt-4 flex justify-center gap-4">
-        <a href="https://github.com/a-turkmen" target="_blank" rel="noopener" class="px-6 py-3 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-semibold hover:opacity-90 transition">
+        <a href="https://github.com/a-turkmen" target="_blank" rel="noopener" class="px-6 py-3 rounded-xl bg-sage-700 hover:bg-sage-600 text-white font-semibold transition">
           Voir tous mes dépôts GitHub
         </a>
       </div>
     </div>
   </section>
 
-  <footer class="py-8 border-t border-slate-200 dark:border-slate-800 text-center text-sm text-slate-500">
+  <footer class="py-8 border-t border-stone-200 dark:border-slate-800 text-center text-sm text-slate-500">
     © 2026 Alihan T. — Portfolio BUT3 Réseaux & Télécommunications
   </footer>
 
