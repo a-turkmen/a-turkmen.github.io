@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio — Ali Turkmen | Green IT, Réseaux & Systèmes</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              500: '#10b981',
+              600: '#059669',
+              700: '#047857',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+    body { font-family: 'Inter', sans-serif; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300">
+
+  <!-- Navigation -->
+  <nav class="sticky top-0 z-50 backdrop-blur-md bg-white/80 dark:bg-slate-950/80 border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+      <a href="#" class="font-extrabold text-lg tracking-tight flex items-center gap-2">
+        <span class="w-3 h-3 rounded-full bg-brand-500 inline-block"></span>
+        <span>Ali Turkmen</span>
+      </a>
+      <div class="flex items-center gap-6 text-sm font-medium">
+        <a href="#projets" class="hover:text-brand-600 dark:hover:text-brand-500 transition">Projets</a>
+        <a href="#impact" class="hover:text-brand-600 dark:hover:text-brand-500 transition">Impact Green IT</a>
+        <a href="#apropos" class="hover:text-brand-600 dark:hover:text-brand-500 transition">Parcours</a>
+        <button id="theme-toggle" aria-label="Changer de thème" class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+          <span id="theme-icon">🌙</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="relative overflow-hidden py-20 lg:py-28">
+    <div class="max-w-6xl mx-auto px-6 grid lg:grid-cols-12 gap-12 items-center">
+      <div class="lg:col-span-7 space-y-6">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-brand-100 text-brand-700 dark:bg-brand-500/10 dark:text-brand-400 border border-brand-500/20">
+          🌱 Informatique Durable & Infrastructure Réseau
+        </div>
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
+          Donner une seconde vie au matériel grâce au <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-500 to-teal-400">numérique responsable</span>.
+        </h1>
+        <p class="text-lg text-slate-600 dark:text-slate-400 leading-relaxed max-w-2xl">
+          Étudiant en <strong>BUT3 Réseaux & Télécommunications</strong>, je transforme d'anciens ordinateurs destinés au rebut en outils performants, autonomes et sobres en énergie.
+        </p>
+        <div class="flex flex-wrap gap-4 pt-2">
+          <a href="#projets" class="px-6 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold shadow-lg shadow-brand-500/25 transition">
+            Découvrir mes réalisations
+          </a>
+          <a href="https://github.com/a-turkmen" target="_blank" rel="noopener" class="px-6 py-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 hover:border-brand-500 font-semibold transition">
+            Profil GitHub ↗
+          </a>
+        </div>
+      </div>
+
+      <!-- Visuel Synthèse Chiffres Clés -->
+      <div class="lg:col-span-5">
+        <div class="bg-white dark:bg-slate-900 rounded-3xl p-8 border border-slate-200 dark:border-slate-800 shadow-xl space-y-6">
+          <h2 class="text-sm font-bold uppercase tracking-wider text-slate-400">Bilan de mes projets</h2>
+          <div class="grid grid-cols-2 gap-4">
+            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60">
+              <div class="text-3xl font-extrabold text-brand-500">2 PC</div>
+              <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">Sauvés du recyclage et remis en service</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60">
+              <div class="text-3xl font-extrabold text-teal-500">-50 %</div>
+              <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">D'électricité consommée sur mon serveur</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60">
+              <div class="text-3xl font-extrabold text-amber-500">~6 h</div>
+              <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">D'autonomie en cours sur un PC de 2017</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60">
+              <div class="text-3xl font-extrabold text-indigo-500">0 €</div>
+              <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">D'abonnement cloud ou serveur loué</div>
+            </div>
+          </div>
+          <div class="pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs text-slate-500">
+            <span>💻 Matériel reconditionné</span>
+            <span>➔</span>
+            <span>🐧 Optimisation Linux</span>
+            <span>➔</span>
+            <span>🌱 Sobriété</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Section Projets -->
+  <section id="projets" class="py-20 bg-white dark:bg-slate-900/50 border-y border-slate-200 dark:border-slate-800">
+    <div class="max-w-6xl mx-auto px-6 space-y-16">
+      <div class="max-w-2xl">
+        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Deux projets concrets, un même objectif</h2>
+        <p class="text-slate-600 dark:text-slate-400 mt-3 text-lg">
+          Comment allier performance, sécurité et écologie en donnant un second souffle à du matériel existant.
+        </p>
+      </div>
+
+      <!-- PROJET 1 : LENOVO -->
+      <article class="rounded-3xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-lg grid lg:grid-cols-12">
+        <div class="lg:col-span-7 p-8 sm:p-10 space-y-6">
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 dark:bg-emerald-500/15 dark:text-emerald-300">Green IT</span>
+            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-blue-100 text-blue-800 dark:bg-blue-500/15 dark:text-blue-300">Mobilité Étudiante</span>
+            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-800 dark:bg-amber-500/15 dark:text-amber-300">Optimisation Batterie</span>
+          </div>
+          <h3 class="text-2xl sm:text-3xl font-bold">Rénovation d'un PC portable Lenovo IdeaPad 320 (2017)</h3>
+          <p class="text-slate-600 dark:text-slate-400 leading-relaxed">
+            Plutôt que d'acheter un ordinateur neuf pour mes cours à l'université, j'ai modernisé mon PC vieux de près de 10 ans : remplacement du disque dur par un SSD rapide, passage à 8 Go de mémoire vive, installation d'une batterie haute capacité et coupure matérielle de la puce graphique énergivore inutile en prise de notes.
+          </p>
+
+          <!-- Comparatif Avant / Après Visuel -->
+          <div class="space-y-3 pt-2">
+            <div>
+              <div class="flex justify-between text-xs font-semibold mb-1">
+                <span>Démarrage du système</span>
+                <span class="text-brand-600 dark:text-brand-400">45 sec ➔ 12 sec (4x plus rapide)</span>
+              </div>
+              <div class="w-full h-2.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+                <div class="bg-brand-500 h-full rounded-full" style="width: 85%"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs font-semibold mb-1">
+                <span>Consommation électrique sur batterie</span>
+                <span class="text-brand-600 dark:text-brand-400">Chute entre 4 W et 8 W (~6h d'autonomie)</span>
+              </div>
+              <div class="w-full h-2.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+                <div class="bg-teal-500 h-full rounded-full" style="width: 90%"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-4">
+            <a href="https://github.com/a-turkmen/lenovo-ideapad-320-linux-upgrade" target="_blank" rel="noopener" class="inline-flex items-center gap-2 font-semibold text-brand-600 dark:text-brand-400 hover:underline">
+              Voir la documentation technique et le guide sur GitHub <span>→</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Carte Visuelle Droite Projet 1 -->
+        <div class="lg:col-span-5 bg-gradient-to-br from-emerald-600 to-teal-800 text-white p-8 sm:p-10 flex flex-col justify-between">
+          <div class="space-y-4">
+            <div class="text-4xl">💻</div>
+            <h4 class="text-xl font-bold">Ce qui a été transformé</h4>
+            <ul class="space-y-3 text-sm text-emerald-50">
+              <li class="flex items-start gap-2"><span>✓</span><span><strong>Stockage SSD :</strong> Ouverture instantanée des logiciels de cours.</span></li>
+              <li class="flex items-start gap-2"><span>✓</span><span><strong>Mémoire 8 Go :</strong> Navigation fluide sans ralentissements.</span></li>
+              <li class="flex items-start gap-2"><span>✓</span><span><strong>Système léger (Debian 13) :</strong> Zéro logiciel inutile en arrière-plan.</span></li>
+              <li class="flex items-start gap-2"><span>✓</span><span><strong>Coupure carte graphique dédiée :</strong> Économie massive d'énergie en amphi.</span></li>
+            </ul>
+          </div>
+          <div class="mt-8 pt-6 border-t border-white/20 text-xs text-emerald-100">
+            Résultat : Une matinée entière de cours sans avoir besoin d'une prise électrique.
+          </div>
+        </div>
+      </article>
+
+      <!-- PROJET 2 : VALHEIM OPTIPLEX -->
+      <article class="rounded-3xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-lg grid lg:grid-cols-12">
+        <!-- Carte Visuelle Gauche Projet 2 -->
+        <div class="lg:col-span-5 bg-gradient-to-br from-slate-800 to-indigo-950 text-white p-8 sm:p-10 flex flex-col justify-between order-2 lg:order-1">
+          <div class="space-y-5">
+            <div class="text-4xl">🛡️</div>
+            <h4 class="text-xl font-bold">Cycle intelligent de 24 heures</h4>
+            <p class="text-sm text-slate-300">
+              Un serveur personnel n'a pas besoin de tourner quand tout le monde dort ou est en cours.
+            </p>
+            <!-- Frise 24h Visuelle -->
+            <div class="space-y-2 pt-2">
+              <div class="flex justify-between text-xs font-semibold">
+                <span class="text-slate-400">00h00 — 12h00 (Éteint)</span>
+                <span class="text-emerald-400">12h00 — 00h00 (Actif)</span>
+              </div>
+              <div class="w-full h-6 rounded-xl overflow-hidden flex text-[11px] font-bold">
+                <div class="w-1/2 bg-slate-700 flex items-center justify-center text-slate-300">💤 Veille totale (0 W)</div>
+                <div class="w-1/2 bg-brand-500 flex items-center justify-center text-white">⚡ Serveur en ligne</div>
+              </div>
+            </div>
+          </div>
+          <div class="mt-8 pt-6 border-t border-white/15 text-xs text-slate-300">
+            Allumage automatique à midi via l'horloge interne et extinction propre à minuit avec sauvegarde automatique.
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 p-8 sm:p-10 space-y-6 order-1 lg:order-2">
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-purple-100 text-purple-800 dark:bg-purple-500/15 dark:text-purple-300">Recyclage Universitaire</span>
+            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-indigo-100 text-indigo-800 dark:bg-indigo-500/15 dark:text-indigo-300">Auto-hébergement</span>
+            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-rose-100 text-rose-800 dark:bg-rose-500/15 dark:text-rose-300">Sécurité Réseau</span>
+          </div>
+          <h3 class="text-2xl sm:text-3xl font-bold">Serveur de jeu économe sur Dell OptiPlex 3020 recyclé</h3>
+          <p class="text-slate-600 dark:text-slate-400 leading-relaxed">
+            Récupéré lors d'une opération de recyclage informatique organisée par mon département <strong>BUT Réseaux & Télécoms</strong>, cet ancien PC de salle de TP de 2014 héberge désormais un monde multijoueur privé (Valheim) pour mon groupe d'amis, accessible depuis Internet de façon sécurisée.
+          </p>
+
+          <div class="grid sm:grid-cols-3 gap-4 pt-2">
+            <div class="p-4 rounded-2xl bg-white dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+              <div class="font-bold text-sm">♻️ Zéro gaspillage</div>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Ancien poste de TP revalorisé au lieu d'être jeté.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-white dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+              <div class="font-bold text-sm">🔒 Réseau protégé</div>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Pare-feu strict : seul le jeu est accessible de l'extérieur.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-white dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+              <div class="font-bold text-sm">⚡ -50 % d'énergie</div>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Coupure automatique 12 heures par jour la nuit et le matin.</p>
+            </div>
+          </div>
+
+          <div class="pt-4">
+            <a href="https://github.com/a-turkmen/valheim-optiplex-server" target="_blank" rel="noopener" class="inline-flex items-center gap-2 font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">
+              Explorer l'architecture et les scripts sur GitHub <span>→</span>
+            </a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Section À Propos -->
+  <section id="apropos" class="py-20">
+    <div class="max-w-4xl mx-auto px-6 text-center space-y-6">
+      <h2 class="text-3xl font-extrabold">À propos de ma démarche</h2>
+      <p class="text-lg text-slate-600 dark:text-slate-400 leading-relaxed">
+        En 3ᵉ année de <strong>BUT Réseaux & Télécommunications</strong>, je suis convaincu que les métiers de l'infrastructure numérique doivent intégrer la sobriété matérielle et énergétique. Mon objectif : concevoir des systèmes fiables, sécurisés et durables en tirant le meilleur parti de chaque équipement.
+      </p>
+      <div class="pt-4 flex justify-center gap-4">
+        <a href="https://github.com/a-turkmen" target="_blank" rel="noopener" class="px-6 py-3 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-semibold hover:opacity-90 transition">
+          Voir tous mes dépôts GitHub
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="py-8 border-t border-slate-200 dark:border-slate-800 text-center text-sm text-slate-500">
+    © 2026 Ali Turkmen — Portfolio BUT3 Réseaux & Télécommunications
+  </footer>
+
+  <!-- Script Dark/Light Mode -->
+  <script>
+    const btn = document.getElementById('theme-toggle');
+    const icon = document.getElementById('theme-icon');
+    const html = document.documentElement;
+
+    btn.addEventListener('click', () => {
+      html.classList.toggle('dark');
+      icon.textContent = html.classList.contains('dark') ? '☀️' : '🌙';
+    });
+  </script>
+</body>
+</html>
