@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Portfolio — Ali Turkmen | Green IT, Réseaux & Systèmes</title>
+  <title>Portfolio — Alihan T. | Green IT, Réseaux & Systèmes</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -33,15 +33,14 @@
   <!-- Navigation -->
   <nav class="sticky top-0 z-50 backdrop-blur-md bg-white/80 dark:bg-slate-950/80 border-b border-slate-200 dark:border-slate-800">
     <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
-      <a href="#" class="font-extrabold text-lg tracking-tight flex items-center gap-2">
-        <span class="w-3 h-3 rounded-full bg-brand-500 inline-block"></span>
-        <span>Ali Turkmen</span>
+      <a href="#" class="font-extrabold text-lg tracking-tight flex items-center gap-2.5">
+        <span class="w-3 h-3 rounded-full bg-brand-500 inline-block shadow-sm shadow-brand-500/50"></span>
+        <span>Alihan T.</span>
       </a>
       <div class="flex items-center gap-6 text-sm font-medium">
         <a href="#projets" class="hover:text-brand-600 dark:hover:text-brand-500 transition">Projets</a>
-        <a href="#impact" class="hover:text-brand-600 dark:hover:text-brand-500 transition">Impact Green IT</a>
-        <a href="#apropos" class="hover:text-brand-600 dark:hover:text-brand-500 transition">Parcours</a>
-        <button id="theme-toggle" aria-label="Changer de thème" class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+        <a href="#apropos" class="hover:text-brand-600 dark:hover:text-brand-500 transition">Démarche</a>
+        <button id="theme-toggle" aria-label="Changer de thème" title="Mode clair / Mode sombre économe" class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
           <span id="theme-icon">🌙</span>
         </button>
       </div>
@@ -74,7 +73,10 @@
       <!-- Visuel Synthèse Chiffres Clés -->
       <div class="lg:col-span-5">
         <div class="bg-white dark:bg-slate-900 rounded-3xl p-8 border border-slate-200 dark:border-slate-800 shadow-xl space-y-6">
-          <h2 class="text-sm font-bold uppercase tracking-wider text-slate-400">Bilan de mes projets</h2>
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-bold uppercase tracking-wider text-slate-400">Impact concret</h2>
+            <span class="text-xs font-medium text-brand-600 dark:text-brand-400 bg-brand-50 dark:bg-brand-500/10 px-2.5 py-0.5 rounded-full">Green IT</span>
+          </div>
           <div class="grid grid-cols-2 gap-4">
             <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60">
               <div class="text-3xl font-extrabold text-brand-500">2 PC</div>
@@ -238,13 +240,19 @@
     </div>
   </section>
 
-  <!-- Section À Propos -->
+  <!-- Section À Propos & Éco-conception -->
   <section id="apropos" class="py-20">
     <div class="max-w-4xl mx-auto px-6 text-center space-y-6">
       <h2 class="text-3xl font-extrabold">À propos de ma démarche</h2>
       <p class="text-lg text-slate-600 dark:text-slate-400 leading-relaxed">
         En 3ᵉ année de <strong>BUT Réseaux & Télécommunications</strong>, je suis convaincu que les métiers de l'infrastructure numérique doivent intégrer la sobriété matérielle et énergétique. Mon objectif : concevoir des systèmes fiables, sécurisés et durables en tirant le meilleur parti de chaque équipement.
       </p>
+
+      <!-- Encart subtil Communication / Éco-conception du site -->
+      <div class="max-w-2xl mx-auto mt-8 p-5 rounded-2xl bg-brand-50/70 dark:bg-brand-500/5 border border-brand-500/20 text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+        <strong class="text-brand-700 dark:text-brand-400">🌿 Note d'éco-conception :</strong> Ce portfolio applique les mêmes principes que mes projets. Construit sans images lourdes ni vidéos superflues (&lt; 25 Ko), il associe une palette verte dédiée au <em>Green IT</em>, une typographie à haute lisibilité et un mode sombre permettant de réduire la consommation des écrans OLED.
+      </div>
+
       <div class="pt-4 flex justify-center gap-4">
         <a href="https://github.com/a-turkmen" target="_blank" rel="noopener" class="px-6 py-3 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-semibold hover:opacity-90 transition">
           Voir tous mes dépôts GitHub
@@ -254,7 +262,7 @@
   </section>
 
   <footer class="py-8 border-t border-slate-200 dark:border-slate-800 text-center text-sm text-slate-500">
-    © 2026 Ali Turkmen — Portfolio BUT3 Réseaux & Télécommunications
+    © 2026 Alihan T. — Portfolio BUT3 Réseaux & Télécommunications
   </footer>
 
   <!-- Script Dark/Light Mode -->
