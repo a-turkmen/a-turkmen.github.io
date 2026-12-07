@@ -26,12 +26,21 @@
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
     body { font-family: 'Inter', sans-serif; }
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
   </style>
 </head>
 <body class="bg-slate-200/70 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300">
 
   <!-- Navigation -->
-  <nav class="sticky top-0 z-50 backdrop-blur-md bg-slate-200/85 dark:bg-slate-950/80 border-b border-slate-200 dark:border-slate-800">
+  <nav class="sticky top-0 z-40 backdrop-blur-md bg-slate-200/85 dark:bg-slate-950/85 border-b border-slate-300/70 dark:border-slate-800">
     <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
       <a href="#" class="font-extrabold text-lg tracking-tight flex items-center gap-2.5">
         <span class="w-3 h-3 rounded-full bg-brand-500 inline-block shadow-sm shadow-brand-500/50"></span>
@@ -40,7 +49,7 @@
       <div class="flex items-center gap-6 text-sm font-medium">
         <a href="#projets" class="hover:text-brand-600 dark:hover:text-brand-500 transition">Projets</a>
         <a href="#apropos" class="hover:text-brand-600 dark:hover:text-brand-500 transition">Démarche</a>
-        <button id="theme-toggle" aria-label="Changer de thème" title="Mode clair / Mode sombre économe" class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+        <button id="theme-toggle" aria-label="Changer de thème" title="Mode clair / Mode sombre économe" class="p-2 rounded-lg bg-slate-300/60 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 transition">
           <span id="theme-icon">🌙</span>
         </button>
       </div>
@@ -55,7 +64,7 @@
           🌱 Informatique Durable & Infrastructure Réseau
         </div>
         <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
-          Donner une seconde vie au matériel grâce au <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-500 to-teal-400">numérique responsable</span>.
+          Donner une seconde vie au matériel grâce au <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-600 to-teal-500 dark:from-brand-500 dark:to-teal-400">numérique responsable</span>.
         </h1>
         <p class="text-lg text-slate-600 dark:text-slate-400 leading-relaxed max-w-2xl">
           Étudiant en <strong>BUT3 Réseaux & Télécommunications</strong>, je transforme d'anciens ordinateurs destinés au rebut en outils performants, autonomes et sobres en énergie.
@@ -64,38 +73,38 @@
           <a href="#projets" class="px-6 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold shadow-lg shadow-brand-500/25 transition">
             Découvrir mes réalisations
           </a>
-          <a href="https://github.com/a-turkmen" target="_blank" rel="noopener" class="px-6 py-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 hover:border-brand-500 font-semibold transition">
+          <a href="https://github.com/a-turkmen" target="_blank" rel="noopener" class="px-6 py-3 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 hover:border-brand-500 font-semibold transition">
             Profil GitHub ↗
           </a>
         </div>
       </div>
 
-      <!-- Visuel Synthèse Chiffres Clés -->
+      <!-- Visuel Synthèse Chiffres Clés Animés -->
       <div class="lg:col-span-5">
-        <div class="bg-white dark:bg-slate-900 rounded-3xl p-8 border border-slate-200 dark:border-slate-800 shadow-xl space-y-6">
+        <div class="bg-slate-100 dark:bg-slate-900 rounded-3xl p-8 border border-slate-300/70 dark:border-slate-800 shadow-xl space-y-6">
           <div class="flex items-center justify-between">
-            <h2 class="text-sm font-bold uppercase tracking-wider text-slate-400">Impact concret</h2>
-            <span class="text-xs font-medium text-brand-600 dark:text-brand-400 bg-brand-50 dark:bg-brand-500/10 px-2.5 py-0.5 rounded-full">Green IT</span>
+            <h2 class="text-sm font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Impact concret</h2>
+            <span class="text-xs font-medium text-brand-700 dark:text-brand-400 bg-brand-100 dark:bg-brand-500/10 px-2.5 py-0.5 rounded-full">Green IT</span>
           </div>
           <div class="grid grid-cols-2 gap-4">
             <div class="p-4 rounded-2xl bg-slate-200/70 dark:bg-slate-800/60">
-              <div class="text-3xl font-extrabold text-brand-500">2 PC</div>
-              <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">Sauvés du recyclage et remis en service</div>
+              <div class="text-3xl font-extrabold text-brand-600 dark:text-brand-500"><span class="counter" data-target="2" data-suffix=" PC">0 PC</span></div>
+              <div class="text-xs text-slate-600 dark:text-slate-400 mt-1">Sauvés du recyclage et remis en service</div>
             </div>
             <div class="p-4 rounded-2xl bg-slate-200/70 dark:bg-slate-800/60">
-              <div class="text-3xl font-extrabold text-teal-500">-50 %</div>
-              <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">D'électricité consommée sur mon serveur</div>
+              <div class="text-3xl font-extrabold text-teal-600 dark:text-teal-500"><span class="counter" data-target="50" data-prefix="-" data-suffix=" %">0 %</span></div>
+              <div class="text-xs text-slate-600 dark:text-slate-400 mt-1">D'électricité consommée sur mon serveur</div>
             </div>
             <div class="p-4 rounded-2xl bg-slate-200/70 dark:bg-slate-800/60">
-              <div class="text-3xl font-extrabold text-amber-500">~6 h</div>
-              <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">D'autonomie en cours sur un PC de 2017</div>
+              <div class="text-3xl font-extrabold text-amber-600 dark:text-amber-500"><span class="counter" data-target="6" data-prefix="~" data-suffix=" h">0 h</span></div>
+              <div class="text-xs text-slate-600 dark:text-slate-400 mt-1">D'autonomie en cours sur un PC de 2017</div>
             </div>
             <div class="p-4 rounded-2xl bg-slate-200/70 dark:bg-slate-800/60">
-              <div class="text-3xl font-extrabold text-indigo-500">~25 %</div>
-              <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">De publicités et traqueurs bloqués à la source</div>
+              <div class="text-3xl font-extrabold text-indigo-600 dark:text-indigo-500"><span class="counter" data-target="25" data-prefix="~" data-suffix=" %">0 %</span></div>
+              <div class="text-xs text-slate-600 dark:text-slate-400 mt-1">De publicités et traqueurs bloqués à la source</div>
             </div>
           </div>
-          <div class="pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs text-slate-500">
+          <div class="pt-2 border-t border-slate-300/60 dark:border-slate-800 flex items-center justify-between text-xs text-slate-500">
             <span>💻 Matériel reconditionné</span>
             <span>➔</span>
             <span>🐧 Optimisation Linux</span>
@@ -108,53 +117,63 @@
   </header>
 
   <!-- Section Projets -->
-  <section id="projets" class="py-20 bg-slate-100 dark:bg-slate-900/50 border-y border-slate-200 dark:border-slate-800">
+  <section id="projets" class="py-20 bg-slate-100 dark:bg-slate-900/50 border-y border-slate-300/70 dark:border-slate-800">
     <div class="max-w-6xl mx-auto px-6 space-y-16">
-      <div class="max-w-2xl">
+      <div class="max-w-2xl reveal">
         <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Trois réalisations concrètes, un même fil conducteur</h2>
         <p class="text-slate-600 dark:text-slate-400 mt-3 text-lg">
-          Comment allier performance, protection de la vie privée et écologie en tirant le meilleur parti de chaque équipement.
+          Testez les simulateurs interactifs ci-dessous pour visualiser concrètement l'impact de chaque optimisation.
         </p>
       </div>
 
-      <!-- PROJET 1 : LENOVO -->
-      <article class="rounded-3xl bg-slate-200/70 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-lg grid lg:grid-cols-12">
+      <!-- PROJET 1 : LENOVO (Avec Interrupteur Avant / Après) -->
+      <article class="reveal rounded-3xl bg-slate-200/70 dark:bg-slate-900 border border-slate-300/80 dark:border-slate-800 overflow-hidden shadow-lg grid lg:grid-cols-12">
         <div class="lg:col-span-7 p-8 sm:p-10 space-y-6">
-          <div class="flex flex-wrap gap-2">
-            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 dark:bg-emerald-500/15 dark:text-emerald-300">Green IT</span>
-            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-blue-100 text-blue-800 dark:bg-blue-500/15 dark:text-blue-300">Mobilité Étudiante</span>
-            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-800 dark:bg-amber-500/15 dark:text-amber-300">Optimisation Batterie</span>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 dark:bg-emerald-500/15 dark:text-emerald-300">Green IT</span>
+              <span class="px-3 py-1 rounded-full text-xs font-semibold bg-blue-100 text-blue-800 dark:bg-blue-500/15 dark:text-blue-300">Mobilité Étudiante</span>
+            </div>
+            <!-- Toggle Avant / Après -->
+            <div class="inline-flex rounded-xl bg-slate-300/70 dark:bg-slate-800 p-1 text-xs font-semibold">
+              <button type="button" id="btn-lenovo-before" class="px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-400 transition">Avant (2017)</button>
+              <button type="button" id="btn-lenovo-after" class="px-3 py-1.5 rounded-lg bg-brand-600 text-white shadow-sm transition">Après rénovation</button>
+            </div>
           </div>
+
           <h3 class="text-2xl sm:text-3xl font-bold">Rénovation d'un PC portable Lenovo IdeaPad 320 (2017)</h3>
           <p class="text-slate-600 dark:text-slate-400 leading-relaxed">
             Plutôt que d'acheter un ordinateur neuf pour mes cours à l'université, j'ai modernisé mon PC vieux de près de 10 ans : remplacement du disque dur par un SSD rapide, passage à 8 Go de mémoire vive, installation d'une batterie haute capacité et coupure matérielle de la puce graphique énergivore inutile en prise de notes.
           </p>
 
-          <!-- Comparatif Avant / Après Visuel -->
-          <div class="space-y-3 pt-2">
+          <!-- Comparatif Dynamique -->
+          <div class="space-y-4 pt-2 p-4 rounded-2xl bg-slate-100/80 dark:bg-slate-800/50 border border-slate-300/60 dark:border-slate-700/60">
             <div>
-              <div class="flex justify-between text-xs font-semibold mb-1">
-                <span>Démarrage du système</span>
-                <span class="text-brand-600 dark:text-brand-400">45 sec ➔ 12 sec (4x plus rapide)</span>
+              <div class="flex justify-between text-xs font-semibold mb-1.5">
+                <span>Temps de démarrage</span>
+                <span id="lenovo-boot-label" class="text-brand-600 dark:text-brand-400">12 secondes (4x plus rapide)</span>
               </div>
-              <div class="w-full h-2.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
-                <div class="bg-brand-500 h-full rounded-full" style="width: 85%"></div>
+              <div class="w-full h-2.5 bg-slate-300 dark:bg-slate-700 rounded-full overflow-hidden">
+                <div id="lenovo-boot-bar" class="bg-brand-500 h-full rounded-full transition-all duration-500" style="width: 88%"></div>
               </div>
             </div>
             <div>
-              <div class="flex justify-between text-xs font-semibold mb-1">
-                <span>Consommation électrique sur batterie</span>
-                <span class="text-brand-600 dark:text-brand-400">Chute entre 4 W et 8 W (~6h d'autonomie)</span>
+              <div class="flex justify-between text-xs font-semibold mb-1.5">
+                <span>Autonomie sur batterie en cours</span>
+                <span id="lenovo-bat-label" class="text-brand-600 dark:text-brand-400">~6 heures (Conso : 4 à 8 W)</span>
               </div>
-              <div class="w-full h-2.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
-                <div class="bg-teal-500 h-full rounded-full" style="width: 90%"></div>
+              <div class="w-full h-2.5 bg-slate-300 dark:bg-slate-700 rounded-full overflow-hidden">
+                <div id="lenovo-bat-bar" class="bg-teal-500 h-full rounded-full transition-all duration-500" style="width: 90%"></div>
               </div>
             </div>
           </div>
 
-          <div class="pt-4">
-            <a href="https://github.com/a-turkmen/lenovo-ideapad-320-linux-upgrade" target="_blank" rel="noopener" class="inline-flex items-center gap-2 font-semibold text-brand-600 dark:text-brand-400 hover:underline">
-              Voir la documentation technique et le guide sur GitHub <span>→</span>
+          <div class="pt-2 flex flex-wrap items-center gap-4">
+            <button type="button" onclick="openModal('lenovo')" class="px-4 py-2 rounded-xl bg-emerald-600/15 text-emerald-800 dark:bg-emerald-500/15 dark:text-emerald-300 hover:bg-emerald-600/25 text-sm font-semibold transition">
+              🔍 Voir les coulisses
+            </button>
+            <a href="https://github.com/a-turkmen/lenovo-ideapad-320-linux-upgrade" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-700 dark:text-brand-400 hover:underline">
+              Guide sur GitHub <span>↗</span>
             </a>
           </div>
         </div>
@@ -177,30 +196,40 @@
         </div>
       </article>
 
-      <!-- PROJET 2 : VALHEIM OPTIPLEX -->
-      <article class="rounded-3xl bg-slate-200/70 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-lg grid lg:grid-cols-12">
+      <!-- PROJET 2 : VALHEIM OPTIPLEX (Avec Simulateur Horaire 24h) -->
+      <article class="reveal rounded-3xl bg-slate-200/70 dark:bg-slate-900 border border-slate-300/80 dark:border-slate-800 overflow-hidden shadow-lg grid lg:grid-cols-12">
         <!-- Carte Visuelle Gauche Projet 2 -->
         <div class="lg:col-span-5 bg-gradient-to-br from-slate-800 to-indigo-950 text-white p-8 sm:p-10 flex flex-col justify-between order-2 lg:order-1">
           <div class="space-y-5">
-            <div class="text-4xl">🛡️</div>
-            <h4 class="text-xl font-bold">Cycle intelligent de 24 heures</h4>
+            <div class="flex items-center justify-between">
+              <div class="text-4xl">🛡️</div>
+              <span id="valheim-status-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
+                ⚡ En ligne (18h00)
+              </span>
+            </div>
+            <h4 class="text-xl font-bold">Simulateur du cycle 24 heures</h4>
             <p class="text-sm text-slate-300">
-              Un serveur personnel n'a pas besoin de tourner quand tout le monde dort ou est en cours.
+              Déplacez le curseur pour tester le comportement énergétique du serveur selon l'heure :
             </p>
-            <!-- Frise 24h Visuelle -->
-            <div class="space-y-2 pt-2">
+
+            <!-- Curseur Horaire Interactif -->
+            <div class="space-y-3 pt-1">
+              <input id="valheim-hour-slider" type="range" min="0" max="23" value="18" class="w-full accent-emerald-400 cursor-pointer" />
               <div class="flex justify-between text-xs font-semibold">
                 <span class="text-slate-400">00h00 — 12h00 (Éteint)</span>
                 <span class="text-emerald-400">12h00 — 00h00 (Actif)</span>
               </div>
               <div class="w-full h-6 rounded-xl overflow-hidden flex text-[11px] font-bold">
                 <div class="w-1/2 bg-slate-700 flex items-center justify-center text-slate-300">💤 Veille totale (0 W)</div>
-                <div class="w-1/2 bg-brand-500 flex items-center justify-center text-white">⚡ Serveur en ligne</div>
+                <div class="w-1/2 bg-brand-500 flex items-center justify-center text-white">⚡ Serveur actif</div>
               </div>
+              <p id="valheim-status-desc" class="text-xs text-emerald-200 bg-white/10 rounded-xl p-3">
+                À <strong>18h00</strong>, le serveur est actif et prêt pour les joueurs. Il s'éteindra automatiquement à minuit.
+              </p>
             </div>
           </div>
-          <div class="mt-8 pt-6 border-t border-white/15 text-xs text-slate-300">
-            Allumage automatique à midi via l'horloge interne et extinction propre à minuit avec sauvegarde automatique.
+          <div class="mt-6 pt-4 border-t border-white/15 text-xs text-slate-300">
+            Allumage automatique à midi via l'horloge interne et extinction propre à minuit.
           </div>
         </div>
 
@@ -216,30 +245,33 @@
           </p>
 
           <div class="grid sm:grid-cols-3 gap-4 pt-2">
-            <div class="p-4 rounded-2xl bg-white dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+            <div class="p-4 rounded-2xl bg-slate-100 dark:bg-slate-800/60 border border-slate-300/70 dark:border-slate-700">
               <div class="font-bold text-sm">♻️ Zéro gaspillage</div>
-              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Ancien poste de TP revalorisé au lieu d'être jeté.</p>
+              <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">Ancien poste de TP revalorisé au lieu d'être jeté.</p>
             </div>
-            <div class="p-4 rounded-2xl bg-white dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+            <div class="p-4 rounded-2xl bg-slate-100 dark:bg-slate-800/60 border border-slate-300/70 dark:border-slate-700">
               <div class="font-bold text-sm">🔒 Réseau protégé</div>
-              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Pare-feu strict : seul le jeu est accessible de l'extérieur.</p>
+              <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">Pare-feu strict : seul le jeu est accessible de l'extérieur.</p>
             </div>
-            <div class="p-4 rounded-2xl bg-white dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+            <div class="p-4 rounded-2xl bg-slate-100 dark:bg-slate-800/60 border border-slate-300/70 dark:border-slate-700">
               <div class="font-bold text-sm">⚡ -50 % d'énergie</div>
-              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Coupure automatique 12 heures par jour la nuit et le matin.</p>
+              <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">Coupure automatique 12 heures par jour la nuit et le matin.</p>
             </div>
           </div>
 
-          <div class="pt-4">
-            <a href="https://github.com/a-turkmen/valheim-optiplex-server" target="_blank" rel="noopener" class="inline-flex items-center gap-2 font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">
-              Explorer l'architecture et les scripts sur GitHub <span>→</span>
+          <div class="pt-2 flex flex-wrap items-center gap-4">
+            <button type="button" onclick="openModal('valheim')" class="px-4 py-2 rounded-xl bg-indigo-600/15 text-indigo-800 dark:bg-indigo-500/15 dark:text-indigo-300 hover:bg-indigo-600/25 text-sm font-semibold transition">
+              🔍 Voir les coulisses
+            </button>
+            <a href="https://github.com/a-turkmen/valheim-optiplex-server" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-sm font-semibold text-indigo-700 dark:text-indigo-400 hover:underline">
+              Scripts sur GitHub <span>↗</span>
             </a>
           </div>
         </div>
       </article>
 
       <!-- PROJET 3 : ADGUARD HOME -->
-      <article class="rounded-3xl bg-slate-200/70 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-lg grid lg:grid-cols-12">
+      <article class="reveal rounded-3xl bg-slate-200/70 dark:bg-slate-900 border border-slate-300/80 dark:border-slate-800 overflow-hidden shadow-lg grid lg:grid-cols-12">
         <div class="lg:col-span-7 p-8 sm:p-10 space-y-6">
           <div class="flex flex-wrap gap-2">
             <span class="px-3 py-1 rounded-full text-xs font-semibold bg-teal-100 text-teal-800 dark:bg-teal-500/15 dark:text-teal-300">Sobriété Numérique</span>
@@ -255,21 +287,24 @@
           <div class="space-y-2 pt-2">
             <div class="flex justify-between text-xs font-semibold">
               <span>Trafic web filtré à l'échelle du foyer</span>
-              <span class="text-teal-600 dark:text-teal-400">~25 % de requêtes publicitaires bloquées</span>
+              <span class="text-teal-700 dark:text-teal-400">~25 % de requêtes publicitaires bloquées</span>
             </div>
-            <div class="w-full h-2.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden flex">
+            <div class="w-full h-2.5 bg-slate-300 dark:bg-slate-800 rounded-full overflow-hidden flex">
               <div class="bg-brand-500 h-full" style="width: 75%" title="Contenu utile"></div>
               <div class="bg-rose-500 h-full" style="width: 25%" title="Publicités et traqueurs bloqués"></div>
             </div>
-            <div class="flex justify-between text-[11px] text-slate-400">
+            <div class="flex justify-between text-[11px] text-slate-500">
               <span>🟢 Contenu légitime chargé plus vite</span>
               <span>🔴 Publicités & pisteurs bloqués avant téléchargement</span>
             </div>
           </div>
 
-          <div class="pt-4">
-            <a href="https://github.com/a-turkmen" target="_blank" rel="noopener" class="inline-flex items-center gap-2 font-semibold text-teal-600 dark:text-teal-400 hover:underline">
-              Découvrir mes configurations réseau sur GitHub <span>→</span>
+          <div class="pt-2 flex flex-wrap items-center gap-4">
+            <button type="button" onclick="openModal('adguard')" class="px-4 py-2 rounded-xl bg-teal-600/15 text-teal-800 dark:bg-teal-500/15 dark:text-teal-300 hover:bg-teal-600/25 text-sm font-semibold transition">
+              🔍 Voir les coulisses
+            </button>
+            <a href="https://github.com/a-turkmen" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-sm font-semibold text-teal-700 dark:text-teal-400 hover:underline">
+              Profil GitHub <span>↗</span>
             </a>
           </div>
         </div>
@@ -294,7 +329,7 @@
   </section>
 
   <!-- Section À Propos & Éco-conception -->
-  <section id="apropos" class="py-20">
+  <section id="apropos" class="py-20 reveal">
     <div class="max-w-4xl mx-auto px-6 text-center space-y-6">
       <h2 class="text-3xl font-extrabold">À propos de ma démarche</h2>
       <p class="text-lg text-slate-600 dark:text-slate-400 leading-relaxed">
@@ -302,8 +337,8 @@
       </p>
 
       <!-- Encart subtil Communication / Éco-conception du site -->
-      <div class="max-w-2xl mx-auto mt-8 p-5 rounded-2xl bg-brand-50/70 dark:bg-brand-500/5 border border-brand-500/20 text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-        <strong class="text-brand-700 dark:text-brand-400">🌿 Note d'éco-conception :</strong> Ce portfolio applique les mêmes principes que mes projets. Construit sans images lourdes ni vidéos superflues (&lt; 25 Ko), il associe une palette verte dédiée au <em>Green IT</em>, une typographie à haute lisibilité et un mode sombre permettant de réduire la consommation des écrans OLED.
+      <div class="max-w-2xl mx-auto mt-8 p-5 rounded-2xl bg-brand-50/90 dark:bg-brand-500/5 border border-brand-500/25 text-xs text-slate-700 dark:text-slate-400 leading-relaxed">
+        <strong class="text-brand-700 dark:text-brand-400">🌿 Note d'éco-conception :</strong> Ce portfolio applique les mêmes principes que mes projets. Construit sans images lourdes ni vidéos superflues (&lt; 30 Ko), il associe une palette verte dédiée au <em>Green IT</em>, un fond contrasté reposant pour la vue et un mode sombre permettant de réduire la consommation des écrans OLED.
       </div>
 
       <div class="pt-4 flex justify-center gap-4">
@@ -314,12 +349,28 @@
     </div>
   </section>
 
-  <footer class="py-8 border-t border-slate-200 dark:border-slate-800 text-center text-sm text-slate-500">
+  <footer class="py-8 border-t border-slate-300/70 dark:border-slate-800 text-center text-sm text-slate-500">
     © 2026 Alihan T. — Portfolio BUT3 Réseaux & Télécommunications
   </footer>
 
-  <!-- Script Dark/Light Mode -->
+  <!-- Fenêtre Modale "Coulisses du projet" -->
+  <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 backdrop-blur-xs p-4">
+    <div class="bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl space-y-5 relative animate-fade-in">
+      <button type="button" onclick="closeModal()" aria-label="Fermer" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-slate-200 dark:bg-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700 transition">✕</button>
+      <div id="modal-badge" class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-brand-100 text-brand-700 dark:bg-brand-500/15 dark:text-brand-300"></div>
+      <h3 id="modal-title" class="text-2xl font-bold"></h3>
+      <p id="modal-desc" class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed"></p>
+      <ul id="modal-points" class="space-y-2.5 text-sm bg-slate-200/70 dark:bg-slate-800/60 p-4 rounded-2xl"></ul>
+      <div class="pt-2 flex justify-end gap-3">
+        <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 text-sm font-semibold hover:opacity-90 transition">Fermer</button>
+        <a id="modal-link" href="#" target="_blank" rel="noopener" class="px-4 py-2 rounded-xl bg-brand-600 text-white text-sm font-semibold hover:bg-brand-700 transition">Voir le code / guide ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts Interactifs -->
   <script>
+    // 1. Dark / Light Mode
     const btn = document.getElementById('theme-toggle');
     const icon = document.getElementById('theme-icon');
     const html = document.documentElement;
@@ -328,6 +379,140 @@
       html.classList.toggle('dark');
       icon.textContent = html.classList.contains('dark') ? '☀️' : '🌙';
     });
+
+    // 2. Apparition fluide au défilement (Scroll Reveal)
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // 3. Compteurs animés au chargement
+    document.querySelectorAll('.counter').forEach(counter => {
+      const target = +counter.dataset.target;
+      const prefix = counter.dataset.prefix || '';
+      const suffix = counter.dataset.suffix || '';
+      let current = 0;
+      const step = Math.max(1, Math.ceil(target / 30));
+      const timer = setInterval(() => {
+        current += step;
+        if (current >= target) {
+          current = target;
+          clearInterval(timer);
+        }
+        counter.textContent = `${prefix}${current}${suffix}`;
+      }, 35);
+    });
+
+    // 4. Interrupteur Avant / Après Lenovo
+    const btnBefore = document.getElementById('btn-lenovo-before');
+    const btnAfter = document.getElementById('btn-lenovo-after');
+    const bootLabel = document.getElementById('lenovo-boot-label');
+    const bootBar = document.getElementById('lenovo-boot-bar');
+    const batLabel = document.getElementById('lenovo-bat-label');
+    const batBar = document.getElementById('lenovo-bat-bar');
+
+    btnBefore.addEventListener('click', () => {
+      btnBefore.className = 'px-3 py-1.5 rounded-lg bg-rose-600 text-white shadow-sm transition';
+      btnAfter.className = 'px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-400 transition';
+      bootLabel.textContent = '45 secondes (Disque dur lent)';
+      bootLabel.className = 'text-rose-600 dark:text-rose-400';
+      bootBar.style.width = '28%';
+      bootBar.className = 'bg-rose-500 h-full rounded-full transition-all duration-500';
+      batLabel.textContent = '~1h30 (Batterie usée + GPU actif : 18 W)';
+      batLabel.className = 'text-rose-600 dark:text-rose-400';
+      batBar.style.width = '25%';
+      batBar.className = 'bg-rose-500 h-full rounded-full transition-all duration-500';
+    });
+
+    btnAfter.addEventListener('click', () => {
+      btnAfter.className = 'px-3 py-1.5 rounded-lg bg-brand-600 text-white shadow-sm transition';
+      btnBefore.className = 'px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-400 transition';
+      bootLabel.textContent = '12 secondes (4x plus rapide)';
+      bootLabel.className = 'text-brand-600 dark:text-brand-400';
+      bootBar.style.width = '88%';
+      bootBar.className = 'bg-brand-500 h-full rounded-full transition-all duration-500';
+      batLabel.textContent = '~6 heures (Conso : 4 à 8 W)';
+      batLabel.className = 'text-brand-600 dark:text-brand-400';
+      batBar.style.width = '90%';
+      batBar.className = 'bg-teal-500 h-full rounded-full transition-all duration-500';
+    });
+
+    // 5. Simulateur Horaire 24h Valheim
+    const slider = document.getElementById('valheim-hour-slider');
+    const badge = document.getElementById('valheim-status-badge');
+    const desc = document.getElementById('valheim-status-desc');
+
+    slider.addEventListener('input', (e) => {
+      const h = parseInt(e.target.value, 10);
+      const hourStr = String(h).padStart(2, '0') + 'h00';
+      if (h >= 12) {
+        badge.textContent = `⚡ En ligne (${hourStr})`;
+        badge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30';
+        desc.innerHTML = `À <strong>${hourStr}</strong>, le serveur est actif et prêt pour les joueurs. Il s'éteindra automatiquement à minuit.`;
+      } else {
+        badge.textContent = `💤 Éteint — 0 W (${hourStr})`;
+        badge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-slate-600/40 text-slate-300 border border-slate-400/30';
+        desc.innerHTML = `À <strong>${hourStr}</strong>, le serveur est complètement éteint (0 W consommé). Il redémarrera seul à 12h00.`;
+      }
+    });
+
+    // 6. Modale "Coulisses du projet"
+    const modalData = {
+      lenovo: {
+        badge: '💻 Coulisses — Reconditionnement PC',
+        title: 'Comment doubler l’autonomie d’un PC de 2017 ?',
+        desc: 'Le secret ne réside pas uniquement dans le changement de batterie, mais dans l’élimination des composants qui consomment inutilement.',
+        points: [
+          '🔧 <strong>Ouverture & nettoyage :</strong> Remplacement de la pâte thermique sèche (-10 °C sur le processeur) et passage à 8 Go de RAM + SSD.',
+          '🔌 <strong>Coupure électrique du GPU NVIDIA :</strong> La carte graphique dédiée est déconnectée au démarrage pour laisser travailler uniquement la puce Intel basse consommation.',
+          '📊 <strong>Mesure réelle :</strong> La consommation globale tombe autour de 8 W en bureautique avec Wi-Fi et clavier Bluetooth actifs.'
+        ],
+        link: 'https://github.com/a-turkmen/lenovo-ideapad-320-linux-upgrade'
+      },
+      valheim: {
+        badge: '🛡️ Coulisses — Serveur Recyclé',
+        title: 'Un ancien PC de salle de TP transformé en serveur',
+        desc: 'Récupéré lors du renouvellement du parc de l’IUT, ce Dell OptiPlex 3020 tourne sans écran ni clavier.',
+        points: [
+          '♻️ <strong>Zéro achat de matériel :</strong> Réutilisation d’une machine de 2014 destinée au recyclage.',
+          '⏰ <strong>Automatisation complète :</strong> Extinction automatique à minuit et réveil matériel programmé dans la carte mère à midi.',
+          '🔒 <strong>Sécurité maîtrisée :</strong> Seul le port du jeu est ouvert vers l’extérieur, le reste du réseau domestique est totalement isolé.'
+        ],
+        link: 'https://github.com/a-turkmen/valheim-optiplex-server'
+      },
+      adguard: {
+        badge: '🌐 Coulisses — Filtrage Réseau',
+        title: 'Un bouclier invisible pour toute la maison',
+        desc: 'AdGuard Home agit comme un aiguilleur intelligent à l’entrée de la box Internet.',
+        points: [
+          '🚫 <strong>Blocage à la source :</strong> Lorsqu’un site tente de charger une publicité ou un pisteur, le serveur bloque la demande avant même le téléchargement.',
+          '🔋 <strong>Gain d’énergie & de vitesse :</strong> Moins de scripts exécutés sur les téléphones et ordinateurs du foyer.',
+          '⚙️ <strong>Mutualisation :</strong> Tourne en arrière-plan sur le même PC recyclé sans ralentir le serveur de jeu.'
+        ],
+        link: 'https://github.com/a-turkmen'
+      }
+    };
+
+    const modal = document.getElementById('project-modal');
+    function openModal(key) {
+      const data = modalData[key];
+      document.getElementById('modal-badge').textContent = data.badge;
+      document.getElementById('modal-title').textContent = data.title;
+      document.getElementById('modal-desc').textContent = data.desc;
+      document.getElementById('modal-points').innerHTML = data.points.map(p => `<li class="flex items-start gap-2"><span>•</span><span>${p}</span></li>`).join('');
+      document.getElementById('modal-link').href = data.link;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+    function closeModal() {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+    modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
   </script>
 </body>
 </html>
