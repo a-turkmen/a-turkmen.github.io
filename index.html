@@ -1,420 +1,474 @@
 <!DOCTYPE html>
-<html lang="fr" class="scroll-smooth">
+<html lang="fr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Portfolio — Alihan T. | Green IT, Réseaux & Systèmes</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            brand: {
-              50: '#ecfdf5',
-              100: '#d1fae5',
-              500: '#10b981',
-              600: '#059669',
-              700: '#047857',
-            }
-          }
-        }
-      }
-    }
-  </script>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
-    body { font-family: 'Inter', sans-serif; }
-    .reveal {
-      opacity: 0;
-      transform: translateY(24px);
-      transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+    :root {
+      --bg-body: rgba(226, 232, 240, 0.72);
+      --bg-nav: rgba(226, 232, 240, 0.88);
+      --bg-section: #f1f5f9;
+      --bg-card: #f8fafc;
+      --bg-card-inner: rgba(226, 232, 240, 0.72);
+      --bg-pill: rgba(203, 213, 225, 0.65);
+      --text-main: #1e293b;
+      --text-muted: #475569;
+      --text-subtle: #64748b;
+      --border-color: rgba(203, 213, 225, 0.85);
+      --brand: #059669;
+      --brand-hover: #047857;
+      --brand-light: #10b981;
+      --shadow: 0 12px 28px -8px rgba(15, 23, 42, 0.08);
     }
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
+
+    html.dark {
+      --bg-body: #020617;
+      --bg-nav: rgba(2, 6, 23, 0.88);
+      --bg-section: rgba(15, 23, 42, 0.55);
+      --bg-card: #0f172a;
+      --bg-card-inner: rgba(30, 41, 59, 0.65);
+      --bg-pill: #1e293b;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-subtle: #64748b;
+      --border-color: #1e293b;
+      --brand: #10b981;
+      --brand-hover: #059669;
+      --brand-light: #34d399;
+      --shadow: 0 16px 32px -10px rgba(0, 0, 0, 0.5);
     }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg-body); color: var(--text-main); line-height: 1.6; transition: background 0.3s, color 0.3s; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+
+    .container { max-width: 72rem; margin: 0 auto; padding: 0 1.5rem; }
+    .container-sm { max-width: 54rem; margin: 0 auto; padding: 0 1.5rem; }
+
+    /* Nav */
+    nav { position: sticky; top: 0; z-index: 40; backdrop-filter: blur(12px); background: var(--bg-nav); border-bottom: 1px solid var(--border-color); }
+    .nav-inner { height: 4rem; display: flex; align-items: center; justify-content: space-between; }
+    .logo { font-weight: 800; font-size: 1.125rem; display: flex; align-items: center; gap: 0.6rem; letter-spacing: -0.02em; }
+    .logo-dot { width: 0.75rem; height: 0.75rem; border-radius: 999px; background: var(--brand-light); box-shadow: 0 0 10px rgba(16, 185, 129, 0.5); }
+    .nav-links { display: flex; align-items: center; gap: 1.5rem; font-size: 0.875rem; font-weight: 500; }
+    .nav-links a:hover { color: var(--brand); }
+    .theme-btn { padding: 0.45rem 0.6rem; border-radius: 0.6rem; background: var(--bg-pill); transition: opacity 0.2s; }
+    .theme-btn:hover { opacity: 0.85; }
+
+    /* Hero */
+    header { padding: 5rem 0 6rem; }
+    .hero-grid { display: grid; gap: 3rem; align-items: center; }
+    @media (min-width: 1024px) { .hero-grid { grid-template-columns: 7fr 5fr; } }
+    .badge-pill { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.35rem 0.85rem; border-radius: 999px; font-size: 0.75rem; font-weight: 600; background: rgba(16, 185, 129, 0.14); color: var(--brand); border: 1px solid rgba(16, 185, 129, 0.28); }
+    h1 { font-size: clamp(2.25rem, 4.5vw, 3.6rem); font-weight: 800; line-height: 1.12; letter-spacing: -0.03em; margin: 1.25rem 0; }
+    .gradient-text { background: linear-gradient(90deg, #059669, #14b8a6); -webkit-background-clip: text; color: transparent; }
+    html.dark .gradient-text { background: linear-gradient(90deg, #10b981, #2dd4bf); -webkit-background-clip: text; }
+    .hero-desc { font-size: 1.125rem; color: var(--text-muted); max-width: 40rem; margin-bottom: 1.75rem; }
+    .btn-group { display: flex; flex-wrap: wrap; gap: 0.9rem; }
+    .btn-primary { padding: 0.8rem 1.5rem; border-radius: 0.8rem; background: #059669; color: #fff; font-weight: 600; box-shadow: 0 8px 20px -4px rgba(16, 185, 129, 0.35); transition: background 0.2s; }
+    .btn-primary:hover { background: #047857; }
+    .btn-secondary { padding: 0.8rem 1.5rem; border-radius: 0.8rem; background: var(--bg-card); border: 1px solid var(--border-color); font-weight: 600; transition: border-color 0.2s; }
+    .btn-secondary:hover { border-color: var(--brand-light); }
+
+    /* Stats Card */
+    .stats-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 1.5rem; padding: 2rem; box-shadow: var(--shadow); }
+    .stats-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; }
+    .stats-title { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-subtle); }
+    .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+    .stat-box { background: var(--bg-card-inner); padding: 1rem; border-radius: 1rem; }
+    .stat-num { font-size: 1.85rem; font-weight: 800; line-height: 1.1; }
+    .c-emerald { color: #059669; } html.dark .c-emerald { color: #10b981; }
+    .c-teal { color: #0d9488; } html.dark .c-teal { color: #14b8a6; }
+    .c-amber { color: #d97706; } html.dark .c-amber { color: #f59e0b; }
+    .c-indigo { color: #4f46e5; } html.dark .c-indigo { color: #6366f1; }
+    .stat-label { font-size: 0.75rem; color: var(--text-muted); margin-top: 0.35rem; }
+    .stats-footer { margin-top: 1.25rem; padding-top: 0.9rem; border-top: 1px solid var(--border-color); display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--text-subtle); }
+
+    /* Projects */
+    #projets { padding: 5rem 0; background: var(--bg-section); border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color); }
+    .section-intro { max-width: 42rem; margin-bottom: 3.5rem; }
+    .section-intro h2 { font-size: clamp(1.85rem, 3vw, 2.35rem); font-weight: 800; letter-spacing: -0.02em; }
+    .section-intro p { color: var(--text-muted); font-size: 1.1rem; margin-top: 0.75rem; }
+
+    .project-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 1.5rem; overflow: hidden; box-shadow: var(--shadow); display: grid; margin-bottom: 3.5rem; }
+    .project-card:last-child { margin-bottom: 0; }
+    @media (min-width: 1024px) { .project-card { grid-template-columns: 7fr 5fr; } .project-card.reverse { grid-template-columns: 5fr 7fr; } }
+    .project-body { padding: 2rem; display: flex; flex-direction: column; gap: 1.25rem; }
+    @media (min-width: 640px) { .project-body { padding: 2.5rem; } }
+    .tags-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.6rem; }
+    .tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .tag { padding: 0.25rem 0.75rem; border-radius: 999px; font-size: 0.75rem; font-weight: 600; }
+    .t-green { background: #d1fae5; color: #065f46; } html.dark .t-green { background: rgba(16,185,129,0.15); color: #6ee7b7; }
+    .t-blue { background: #dbeafe; color: #1e40af; } html.dark .t-blue { background: rgba(59,130,246,0.15); color: #93c5fd; }
+    .t-purple { background: #f3e8ff; color: #6b21a8; } html.dark .t-purple { background: rgba(168,85,247,0.15); color: #d8b4fe; }
+    .t-indigo { background: #e0e7ff; color: #3730a3; } html.dark .t-indigo { background: rgba(99,102,241,0.15); color: #a5b4fc; }
+    .t-rose { background: #ffe4e6; color: #9f1239; } html.dark .t-rose { background: rgba(244,63,94,0.15); color: #fda4af; }
+    .t-teal { background: #ccfbf1; color: #115e59; } html.dark .t-teal { background: rgba(20,184,166,0.15); color: #5eead4; }
+    .t-cyan { background: #cffafe; color: #155e75; } html.dark .t-cyan { background: rgba(6,182,212,0.15); color: #67e8f9; }
+
+    .project-body h3 { font-size: clamp(1.45rem, 2.5vw, 1.85rem); font-weight: 700; line-height: 1.25; }
+    .project-desc { color: var(--text-muted); }
+
+    /* Toggle Lenovo */
+    .toggle-group { display: inline-flex; background: var(--bg-pill); padding: 0.25rem; border-radius: 0.75rem; font-size: 0.75rem; font-weight: 600; }
+    .toggle-btn { padding: 0.35rem 0.75rem; border-radius: 0.55rem; color: var(--text-muted); transition: all 0.2s; }
+    .toggle-btn.active-green { background: #059669; color: #fff; }
+    .toggle-btn.active-red { background: #e11d48; color: #fff; }
+
+    /* Bars */
+    .metrics-box { background: var(--bg-card-inner); border: 1px solid var(--border-color); border-radius: 1rem; padding: 1rem; display: flex; flex-direction: column; gap: 0.9rem; }
+    .bar-head { display: flex; justify-content: space-between; font-size: 0.75rem; font-weight: 600; margin-bottom: 0.35rem; }
+    .bar-track { width: 100%; height: 0.6rem; background: rgba(148, 163, 184, 0.3); border-radius: 999px; overflow: hidden; display: flex; }
+    .bar-fill { height: 100%; border-radius: 999px; transition: width 0.5s ease, background 0.3s; }
+    .bar-caption { display: flex; justify-content: space-between; font-size: 0.7rem; color: var(--text-subtle); margin-top: 0.3rem; }
+
+    /* Mini grid Valheim */
+    .mini-grid { display: grid; gap: 0.85rem; }
+    @media (min-width: 640px) { .mini-grid { grid-template-columns: repeat(3, 1fr); } }
+    .mini-card { background: var(--bg-card-inner); border: 1px solid var(--border-color); border-radius: 1rem; padding: 0.9rem; }
+    .mini-card strong { display: block; font-size: 0.85rem; margin-bottom: 0.25rem; }
+    .mini-card p { font-size: 0.75rem; color: var(--text-muted); }
+
+    /* Actions */
+    .card-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; padding-top: 0.25rem; }
+    .btn-modal { padding: 0.5rem 1rem; border-radius: 0.75rem; font-size: 0.85rem; font-weight: 600; background: rgba(16, 185, 129, 0.15); color: var(--brand); transition: opacity 0.2s; }
+    .btn-modal.indigo { background: rgba(99, 102, 241, 0.15); color: #4338ca; } html.dark .btn-modal.indigo { color: #a5b4fc; }
+    .btn-modal.teal { background: rgba(20, 184, 166, 0.15); color: #0f766e; } html.dark .btn-modal.teal { color: #5eead4; }
+    .btn-modal:hover { opacity: 0.8; }
+    .link-gh { font-size: 0.875rem; font-weight: 600; color: var(--brand); }
+    .link-gh:hover { text-decoration: underline; }
+
+    /* Side Panels */
+    .side-panel { color: #fff; padding: 2rem; display: flex; flex-direction: column; justify-content: space-between; }
+    @media (min-width: 640px) { .side-panel { padding: 2.5rem; } }
+    .panel-emerald { background: linear-gradient(135deg, #059669, #115e59); }
+    .panel-indigo { background: linear-gradient(135deg, #1e293b, #1e1b4b); order: 2; }
+    @media (min-width: 1024px) { .panel-indigo { order: 0; } }
+    .panel-teal { background: linear-gradient(135deg, #0f766e, #164e63); }
+    .side-panel h4 { font-size: 1.25rem; font-weight: 700; margin: 0.75rem 0; }
+    .check-list { list-style: none; display: flex; flex-direction: column; gap: 0.75rem; font-size: 0.875rem; opacity: 0.95; }
+    .check-list li { display: flex; gap: 0.5rem; align-items: flex-start; }
+    .panel-foot { margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid rgba(255,255,255,0.2); font-size: 0.75rem; opacity: 0.88; }
+
+    /* Clock */
+    .clock-wrap { display: flex; flex-direction: column; align-items: center; margin: 0.5rem 0; }
+    .clock-svg { width: 12rem; height: 12rem; cursor: pointer; user-select: none; }
+    .slider-input { width: 100%; accent-color: #34d399; cursor: pointer; margin: 0.6rem 0; }
+    .clock-desc { font-size: 0.75rem; background: rgba(255,255,255,0.1); border-radius: 0.75rem; padding: 0.75rem; color: #d1fae5; }
+
+    /* About & Footer */
+    #apropos { padding: 5rem 0; text-align: center; }
+    #apropos h2 { font-size: 1.85rem; font-weight: 800; margin-bottom: 1.25rem; }
+    .about-text { font-size: 1.1rem; color: var(--text-muted); max-width: 44rem; margin: 0 auto; }
+    .eco-note { max-width: 42rem; margin: 2rem auto; padding: 1.25rem; border-radius: 1rem; background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.25); font-size: 0.8rem; color: var(--text-muted); }
+    footer { padding: 2rem 0; border-top: 1px solid var(--border-color); text-align: center; font-size: 0.875rem; color: var(--text-subtle); }
+
+    /* Modal */
+    .modal-backdrop { position: fixed; inset: 0; z-index: 50; display: none; align-items: center; justify-content: center; background: rgba(2, 6, 23, 0.75); backdrop-filter: blur(4px); padding: 1rem; }
+    .modal-backdrop.open { display: flex; }
+    .modal-box { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 1.5rem; max-width: 32rem; width: 100%; padding: 2rem; position: relative; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.4); display: flex; flex-direction: column; gap: 1rem; }
+    .modal-close { position: absolute; top: 1.25rem; right: 1.25rem; width: 2rem; height: 2rem; border-radius: 999px; background: var(--bg-pill); display: flex; align-items: center; justify-content: center; }
+    .modal-list { list-style: none; background: var(--bg-card-inner); padding: 1rem; border-radius: 1rem; display: flex; flex-direction: column; gap: 0.65rem; font-size: 0.875rem; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 0.5rem; }
+
+    /* Reveal animation */
+    .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.65s ease-out, transform 0.65s ease-out; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
   </style>
 </head>
-<body class="bg-slate-200/70 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300">
+<body>
 
-  <!-- Navigation -->
-  <nav class="sticky top-0 z-40 backdrop-blur-md bg-slate-200/85 dark:bg-slate-950/85 border-b border-slate-300/70 dark:border-slate-800">
-    <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
-      <a href="#" class="font-extrabold text-lg tracking-tight flex items-center gap-2.5">
-        <span class="w-3 h-3 rounded-full bg-brand-500 inline-block shadow-sm shadow-brand-500/50"></span>
-        <span>Alihan T.</span>
-      </a>
-      <div class="flex items-center gap-6 text-sm font-medium">
-        <a href="#projets" class="hover:text-brand-600 dark:hover:text-brand-500 transition">Projets</a>
-        <a href="#apropos" class="hover:text-brand-600 dark:hover:text-brand-500 transition">Démarche</a>
-        <button id="theme-toggle" aria-label="Changer de thème" title="Mode clair / Mode sombre économe" class="p-2 rounded-lg bg-slate-300/60 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 transition">
+  <nav>
+    <div class="container nav-inner">
+      <a href="#" class="logo"><span class="logo-dot"></span><span>Alihan T.</span></a>
+      <div class="nav-links">
+        <a href="#projets">Projets</a>
+        <a href="#apropos">Démarche</a>
+        <button id="theme-toggle" class="theme-btn" aria-label="Changer de thème" title="Mode clair / Mode sombre économe">
           <span id="theme-icon">🌙</span>
         </button>
       </div>
     </div>
   </nav>
 
-  <!-- Hero Section -->
-  <header class="relative overflow-hidden py-20 lg:py-28">
-    <div class="max-w-6xl mx-auto px-6 grid lg:grid-cols-12 gap-12 items-center">
-      <div class="lg:col-span-7 space-y-6">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-brand-100 text-brand-700 dark:bg-brand-500/10 dark:text-brand-400 border border-brand-500/20">
-          🌱 Informatique Durable & Infrastructure Réseau
-        </div>
-        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
-          Donner une seconde vie au matériel grâce au <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-600 to-teal-500 dark:from-brand-500 dark:to-teal-400">numérique responsable</span>.
-        </h1>
-        <p class="text-lg text-slate-600 dark:text-slate-400 leading-relaxed max-w-2xl">
+  <header>
+    <div class="container hero-grid">
+      <div>
+        <div class="badge-pill">🌱 Informatique Durable & Infrastructure Réseau</div>
+        <h1>Donner une seconde vie au matériel grâce au <span class="gradient-text">numérique responsable</span>.</h1>
+        <p class="hero-desc">
           Étudiant en <strong>BUT3 Réseaux & Télécommunications</strong>, je transforme d'anciens ordinateurs destinés au rebut en outils performants, autonomes et sobres en énergie.
         </p>
-        <div class="flex flex-wrap gap-4 pt-2">
-          <a href="#projets" class="px-6 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold shadow-lg shadow-brand-500/25 transition">
-            Découvrir mes réalisations
-          </a>
-          <a href="https://github.com/a-turkmen" target="_blank" rel="noopener" class="px-6 py-3 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 hover:border-brand-500 font-semibold transition">
-            Profil GitHub ↗
-          </a>
+        <div class="btn-group">
+          <a href="#projets" class="btn-primary">Découvrir mes réalisations</a>
+          <a href="https://github.com/a-turkmen" target="_blank" rel="noopener" class="btn-secondary">Profil GitHub ↗</a>
         </div>
       </div>
 
-      <!-- Visuel Synthèse Chiffres Clés Animés -->
-      <div class="lg:col-span-5">
-        <div class="bg-slate-100 dark:bg-slate-900 rounded-3xl p-8 border border-slate-300/70 dark:border-slate-800 shadow-xl space-y-6">
-          <div class="flex items-center justify-between">
-            <h2 class="text-sm font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Impact concret</h2>
-            <span class="text-xs font-medium text-brand-700 dark:text-brand-400 bg-brand-100 dark:bg-brand-500/10 px-2.5 py-0.5 rounded-full">Green IT</span>
+      <div class="stats-card">
+        <div class="stats-header">
+          <span class="stats-title">Impact concret</span>
+          <span class="badge-pill">Green IT</span>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-num c-emerald"><span class="counter" data-target="2" data-suffix=" PC">0 PC</span></div>
+            <div class="stat-label">Sauvés du recyclage et remis en service</div>
           </div>
-          <div class="grid grid-cols-2 gap-4">
-            <div class="p-4 rounded-2xl bg-slate-200/70 dark:bg-slate-800/60">
-              <div class="text-3xl font-extrabold text-brand-600 dark:text-brand-500"><span class="counter" data-target="2" data-suffix=" PC">0 PC</span></div>
-              <div class="text-xs text-slate-600 dark:text-slate-400 mt-1">Sauvés du recyclage et remis en service</div>
-            </div>
-            <div class="p-4 rounded-2xl bg-slate-200/70 dark:bg-slate-800/60">
-              <div class="text-3xl font-extrabold text-teal-600 dark:text-teal-500"><span class="counter" data-target="50" data-prefix="-" data-suffix=" %">0 %</span></div>
-              <div class="text-xs text-slate-600 dark:text-slate-400 mt-1">D'électricité consommée sur mon serveur</div>
-            </div>
-            <div class="p-4 rounded-2xl bg-slate-200/70 dark:bg-slate-800/60">
-              <div class="text-3xl font-extrabold text-amber-600 dark:text-amber-500"><span class="counter" data-target="6" data-prefix="~" data-suffix=" h">0 h</span></div>
-              <div class="text-xs text-slate-600 dark:text-slate-400 mt-1">D'autonomie en cours sur un PC de 2017</div>
-            </div>
-            <div class="p-4 rounded-2xl bg-slate-200/70 dark:bg-slate-800/60">
-              <div class="text-3xl font-extrabold text-indigo-600 dark:text-indigo-500"><span class="counter" data-target="25" data-prefix="~" data-suffix=" %">0 %</span></div>
-              <div class="text-xs text-slate-600 dark:text-slate-400 mt-1">De publicités et traqueurs bloqués à la source</div>
-            </div>
+          <div class="stat-box">
+            <div class="stat-num c-teal"><span class="counter" data-target="50" data-prefix="-" data-suffix=" %">0 %</span></div>
+            <div class="stat-label">D'électricité consommée sur mon serveur</div>
           </div>
-          <div class="pt-2 border-t border-slate-300/60 dark:border-slate-800 flex items-center justify-between text-xs text-slate-500">
-            <span>💻 Matériel reconditionné</span>
-            <span>➔</span>
-            <span>🐧 Optimisation Linux</span>
-            <span>➔</span>
-            <span>🌱 Sobriété</span>
+          <div class="stat-box">
+            <div class="stat-num c-amber"><span class="counter" data-target="6" data-prefix="~" data-suffix=" h">0 h</span></div>
+            <div class="stat-label">D'autonomie en cours sur un PC de 2017</div>
           </div>
+          <div class="stat-box">
+            <div class="stat-num c-indigo"><span class="counter" data-target="25" data-prefix="~" data-suffix=" %">0 %</span></div>
+            <div class="stat-label">De publicités et traqueurs bloqués</div>
+          </div>
+        </div>
+        <div class="stats-footer">
+          <span>💻 Matériel reconditionné</span>
+          <span>➔</span>
+          <span>🐧 Optimisation Linux</span>
+          <span>➔</span>
+          <span>🌱 Sobriété</span>
         </div>
       </div>
     </div>
   </header>
 
-  <!-- Section Projets -->
-  <section id="projets" class="py-20 bg-slate-100 dark:bg-slate-900/50 border-y border-slate-300/70 dark:border-slate-800">
-    <div class="max-w-6xl mx-auto px-6 space-y-16">
-      <div class="max-w-2xl reveal">
-        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Trois réalisations concrètes, un même fil conducteur</h2>
-        <p class="text-slate-600 dark:text-slate-400 mt-3 text-lg">
-          Testez les simulateurs interactifs ci-dessous pour visualiser concrètement l'impact de chaque optimisation.
-        </p>
+  <section id="projets">
+    <div class="container">
+      <div class="section-intro reveal">
+        <h2>Trois réalisations concrètes, un même fil conducteur</h2>
+        <p>Testez les simulateurs interactifs ci-dessous pour visualiser concrètement l'impact de chaque optimisation.</p>
       </div>
 
-      <!-- PROJET 1 : LENOVO (Avec Interrupteur Avant / Après) -->
-      <article class="reveal rounded-3xl bg-slate-200/70 dark:bg-slate-900 border border-slate-300/80 dark:border-slate-800 overflow-hidden shadow-lg grid lg:grid-cols-12">
-        <div class="lg:col-span-7 p-8 sm:p-10 space-y-6">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="flex flex-wrap gap-2">
-              <span class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 dark:bg-emerald-500/15 dark:text-emerald-300">Green IT</span>
-              <span class="px-3 py-1 rounded-full text-xs font-semibold bg-blue-100 text-blue-800 dark:bg-blue-500/15 dark:text-blue-300">Mobilité Étudiante</span>
+      <!-- PROJET 1 : LENOVO -->
+      <article class="project-card reveal">
+        <div class="project-body">
+          <div class="tags-row">
+            <div class="tags">
+              <span class="tag t-green">Green IT</span>
+              <span class="tag t-blue">Mobilité Étudiante</span>
             </div>
-            <!-- Toggle Avant / Après -->
-            <div class="inline-flex rounded-xl bg-slate-300/70 dark:bg-slate-800 p-1 text-xs font-semibold">
-              <button type="button" id="btn-lenovo-before" class="px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-400 transition">Avant (2017)</button>
-              <button type="button" id="btn-lenovo-after" class="px-3 py-1.5 rounded-lg bg-brand-600 text-white shadow-sm transition">Après rénovation</button>
+            <div class="toggle-group">
+              <button type="button" id="btn-lenovo-before" class="toggle-btn">Avant (2017)</button>
+              <button type="button" id="btn-lenovo-after" class="toggle-btn active-green">Après rénovation</button>
             </div>
           </div>
-
-          <h3 class="text-2xl sm:text-3xl font-bold">Rénovation d'un PC portable Lenovo IdeaPad 320 (2017)</h3>
-          <p class="text-slate-600 dark:text-slate-400 leading-relaxed">
+          <h3>Rénovation d'un PC portable Lenovo IdeaPad 320 (2017)</h3>
+          <p class="project-desc">
             Plutôt que d'acheter un ordinateur neuf pour mes cours à l'université, j'ai modernisé mon PC vieux de près de 10 ans : remplacement du disque dur par un SSD rapide, passage à 8 Go de mémoire vive, installation d'une batterie haute capacité et coupure matérielle de la puce graphique énergivore inutile en prise de notes.
           </p>
-
-          <!-- Comparatif Dynamique -->
-          <div class="space-y-4 pt-2 p-4 rounded-2xl bg-slate-100/80 dark:bg-slate-800/50 border border-slate-300/60 dark:border-slate-700/60">
+          <div class="metrics-box">
             <div>
-              <div class="flex justify-between text-xs font-semibold mb-1.5">
+              <div class="bar-head">
                 <span>Temps de démarrage</span>
-                <span id="lenovo-boot-label" class="text-brand-600 dark:text-brand-400">12 secondes (4x plus rapide)</span>
+                <span id="lenovo-boot-label" class="c-emerald">12 secondes (4x plus rapide)</span>
               </div>
-              <div class="w-full h-2.5 bg-slate-300 dark:bg-slate-700 rounded-full overflow-hidden">
-                <div id="lenovo-boot-bar" class="bg-brand-500 h-full rounded-full transition-all duration-500" style="width: 88%"></div>
+              <div class="bar-track">
+                <div id="lenovo-boot-bar" class="bar-fill" style="width: 88%; background: #10b981;"></div>
               </div>
             </div>
             <div>
-              <div class="flex justify-between text-xs font-semibold mb-1.5">
+              <div class="bar-head">
                 <span>Autonomie sur batterie en cours</span>
-                <span id="lenovo-bat-label" class="text-brand-600 dark:text-brand-400">~6 heures (Conso : 4 à 8 W)</span>
+                <span id="lenovo-bat-label" class="c-emerald">~6 heures (Conso : 4 à 8 W)</span>
               </div>
-              <div class="w-full h-2.5 bg-slate-300 dark:bg-slate-700 rounded-full overflow-hidden">
-                <div id="lenovo-bat-bar" class="bg-teal-500 h-full rounded-full transition-all duration-500" style="width: 90%"></div>
+              <div class="bar-track">
+                <div id="lenovo-bat-bar" class="bar-fill" style="width: 90%; background: #14b8a6;"></div>
               </div>
             </div>
           </div>
-
-          <div class="pt-2 flex flex-wrap items-center gap-4">
-            <button type="button" onclick="openModal('lenovo')" class="px-4 py-2 rounded-xl bg-emerald-600/15 text-emerald-800 dark:bg-emerald-500/15 dark:text-emerald-300 hover:bg-emerald-600/25 text-sm font-semibold transition">
-              🔍 Voir les coulisses
-            </button>
-            <a href="https://github.com/a-turkmen/lenovo-ideapad-320-linux-upgrade" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-700 dark:text-brand-400 hover:underline">
-              Guide sur GitHub <span>↗</span>
-            </a>
+          <div class="card-actions">
+            <button type="button" onclick="openModal('lenovo')" class="btn-modal">🔍 Voir les coulisses</button>
+            <a href="https://github.com/a-turkmen/lenovo-ideapad-320-linux-upgrade" target="_blank" rel="noopener" class="link-gh">Guide sur GitHub ↗</a>
           </div>
         </div>
-
-        <!-- Carte Visuelle Droite Projet 1 -->
-        <div class="lg:col-span-5 bg-gradient-to-br from-emerald-600 to-teal-800 text-white p-8 sm:p-10 flex flex-col justify-between">
-          <div class="space-y-4">
-            <div class="text-4xl">💻</div>
-            <h4 class="text-xl font-bold">Ce qui a été transformé</h4>
-            <ul class="space-y-3 text-sm text-emerald-50">
-              <li class="flex items-start gap-2"><span>✓</span><span><strong>Stockage SSD :</strong> Ouverture instantanée des logiciels de cours.</span></li>
-              <li class="flex items-start gap-2"><span>✓</span><span><strong>Mémoire 8 Go :</strong> Navigation fluide sans ralentissements.</span></li>
-              <li class="flex items-start gap-2"><span>✓</span><span><strong>Système léger (Debian 13) :</strong> Zéro logiciel inutile en arrière-plan.</span></li>
-              <li class="flex items-start gap-2"><span>✓</span><span><strong>Coupure carte graphique dédiée :</strong> Économie massive d'énergie en amphi.</span></li>
+        <div class="side-panel panel-emerald">
+          <div>
+            <div style="font-size: 2.25rem;">💻</div>
+            <h4>Ce qui a été transformé</h4>
+            <ul class="check-list">
+              <li><span>✓</span><span><strong>Stockage SSD :</strong> Ouverture instantanée des logiciels de cours.</span></li>
+              <li><span>✓</span><span><strong>Mémoire 8 Go :</strong> Navigation fluide sans ralentissements.</span></li>
+              <li><span>✓</span><span><strong>Système léger (Debian 13) :</strong> Zéro logiciel inutile en arrière-plan.</span></li>
+              <li><span>✓</span><span><strong>Coupure carte graphique dédiée :</strong> Économie massive d'énergie en amphi.</span></li>
             </ul>
           </div>
-          <div class="mt-8 pt-6 border-t border-white/20 text-xs text-emerald-100">
-            Résultat : Une matinée entière de cours sans avoir besoin d'une prise électrique.
-          </div>
+          <div class="panel-foot">Résultat : Une matinée entière de cours sans avoir besoin d'une prise électrique.</div>
         </div>
       </article>
 
-      <!-- PROJET 2 : VALHEIM OPTIPLEX (Avec Horloge Circulaire 24h Interactive) -->
-      <article class="reveal rounded-3xl bg-slate-200/70 dark:bg-slate-900 border border-slate-300/80 dark:border-slate-800 overflow-hidden shadow-lg grid lg:grid-cols-12">
-        <!-- Carte Visuelle Gauche Projet 2 -->
-        <div class="lg:col-span-5 bg-gradient-to-br from-slate-800 to-indigo-950 text-white p-8 sm:p-10 flex flex-col justify-between order-2 lg:order-1">
-          <div class="space-y-4">
-            <div class="flex items-center justify-between">
-              <h4 class="text-lg font-bold">Horloge 24 heures</h4>
-              <span id="valheim-status-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
-                ⚡ En ligne
-              </span>
+      <!-- PROJET 2 : VALHEIM OPTIPLEX -->
+      <article class="project-card reverse reveal">
+        <div class="side-panel panel-indigo">
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <h4 style="margin:0;">Horloge 24 heures</h4>
+              <span id="valheim-status-badge" class="badge-pill" style="background:rgba(16,185,129,0.2); color:#6ee7b7;">⚡ En ligne</span>
             </div>
-
-            <!-- Horloge SVG 24h Interactive -->
-            <div class="flex flex-col items-center">
-              <svg id="valheim-clock" viewBox="0 0 220 220" class="w-48 h-48 cursor-pointer select-none drop-shadow-md">
-                <!-- Fond du cadran -->
+            <div class="clock-wrap">
+              <svg id="valheim-clock" viewBox="0 0 220 220" class="clock-svg">
                 <circle cx="110" cy="110" r="92" fill="#0f172a" stroke="#334155" stroke-width="2" />
-                
-                <!-- Moitié Gauche : 00h00 à 12h00 (Éteint - Gris ardoise) -->
                 <path d="M 110 110 L 110 22 A 88 88 0 0 0 110 198 Z" fill="#334155" opacity="0.65" />
-                
-                <!-- Moitié Droite : 12h00 à 00h00 (Actif - Vert émeraude) -->
                 <path d="M 110 110 L 110 22 A 88 88 0 0 1 110 198 Z" fill="#10b981" opacity="0.32" />
-
-                <!-- Graduations 24h -->
                 <g id="clock-ticks"></g>
-
-                <!-- Repères horaires clés -->
-                <text x="110" y="14" text-anchor="middle" fill="#cbd5e1" font-size="10" font-weight="700">00h</text>
-                <text x="210" y="113" text-anchor="middle" fill="#6ee7b7" font-size="10" font-weight="700">06h</text>
-                <text x="110" y="214" text-anchor="middle" fill="#6ee7b7" font-size="10" font-weight="700">12h</text>
-                <text x="11" y="113" text-anchor="middle" fill="#cbd5e1" font-size="10" font-weight="700">18h</text>
-
-                <!-- Labels zones -->
+                <text x="110" y="14" text-anchor="middle" fill="#cbd5e1" font-size="10" font-weight="700">12h</text>
+                <text x="210" y="113" text-anchor="middle" fill="#6ee7b7" font-size="10" font-weight="700">18h</text>
+                <text x="110" y="214" text-anchor="middle" fill="#6ee7b7" font-size="10" font-weight="700">00h</text>
+                <text x="11" y="113" text-anchor="middle" fill="#cbd5e1" font-size="10" font-weight="700">06h</text>
                 <text x="152" y="88" text-anchor="middle" fill="#a7f3d0" font-size="8.5" font-weight="700">⚡ ACTIF</text>
                 <text x="152" y="100" text-anchor="middle" fill="#a7f3d0" font-size="7.5">12h → 00h</text>
                 <text x="68" y="88" text-anchor="middle" fill="#94a3b8" font-size="8.5" font-weight="700">💤 VEILLE</text>
                 <text x="68" y="100" text-anchor="middle" fill="#94a3b8" font-size="7.5">00h → 12h</text>
-
-                <!-- Aiguille interactive -->
-                <g id="clock-hand" transform="rotate(270 110 110)">
+                <g id="clock-hand" transform="rotate(90 110 110)">
                   <line x1="110" y1="110" x2="110" y2="34" stroke="#34d399" stroke-width="3.5" stroke-linecap="round" />
                   <circle cx="110" cy="34" r="5" fill="#10b981" stroke="#ffffff" stroke-width="1.5" />
                 </g>
-
-                <!-- Cercle central avec heure numérique -->
                 <circle cx="110" cy="110" r="28" fill="#1e293b" stroke="#475569" stroke-width="2" />
                 <text id="clock-center-time" x="110" y="114" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="800">18h00</text>
               </svg>
             </div>
-
-            <!-- Curseur Horaire Synchronisé -->
-            <div class="space-y-2">
-              <input id="valheim-hour-slider" type="range" min="0" max="23" value="18" class="w-full accent-emerald-400 cursor-pointer" />
-              <p id="valheim-status-desc" class="text-xs text-emerald-200 bg-white/10 rounded-xl p-3">
-                À <strong>18h00</strong>, le serveur est actif et prêt pour les joueurs. Il s'éteindra automatiquement à minuit.
-              </p>
-            </div>
+            <input id="valheim-hour-slider" type="range" min="0" max="23" value="18" class="slider-input" aria-label="Choisir l'heure" />
+            <p id="valheim-status-desc" class="clock-desc">
+              À <strong>18h00</strong>, le serveur est actif et prêt pour les joueurs. Il s'éteindra automatiquement à minuit.
+            </p>
           </div>
+          <div class="panel-foot">Allumage automatique à midi via l'horloge interne et extinction propre à minuit.</div>
         </div>
-
-        <div class="lg:col-span-7 p-8 sm:p-10 space-y-6 order-1 lg:order-2">
-          <div class="flex flex-wrap gap-2">
-            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-purple-100 text-purple-800 dark:bg-purple-500/15 dark:text-purple-300">Recyclage Universitaire</span>
-            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-indigo-100 text-indigo-800 dark:bg-indigo-500/15 dark:text-indigo-300">Auto-hébergement</span>
-            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-rose-100 text-rose-800 dark:bg-rose-500/15 dark:text-rose-300">Sécurité Réseau</span>
+        <div class="project-body">
+          <div class="tags">
+            <span class="tag t-purple">Recyclage Universitaire</span>
+            <span class="tag t-indigo">Auto-hébergement</span>
+            <span class="tag t-rose">Sécurité Réseau</span>
           </div>
-          <h3 class="text-2xl sm:text-3xl font-bold">Serveur de jeu économe sur Dell OptiPlex 3020 recyclé</h3>
-          <p class="text-slate-600 dark:text-slate-400 leading-relaxed">
+          <h3>Serveur de jeu économe sur Dell OptiPlex 3020 recyclé</h3>
+          <p class="project-desc">
             Récupéré lors d'une opération de recyclage informatique organisée par mon département <strong>BUT Réseaux & Télécoms</strong>, cet ancien PC de salle de TP de 2014 héberge désormais un monde multijoueur privé (Valheim) pour mon groupe d'amis, accessible depuis Internet de façon sécurisée.
           </p>
-
-          <div class="grid sm:grid-cols-3 gap-4 pt-2">
-            <div class="p-4 rounded-2xl bg-slate-100 dark:bg-slate-800/60 border border-slate-300/70 dark:border-slate-700">
-              <div class="font-bold text-sm">♻️ Zéro gaspillage</div>
-              <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">Ancien poste de TP revalorisé au lieu d'être jeté.</p>
+          <div class="mini-grid">
+            <div class="mini-card">
+              <strong>♻️ Zéro gaspillage</strong>
+              <p>Ancien poste de TP revalorisé au lieu d'être jeté.</p>
             </div>
-            <div class="p-4 rounded-2xl bg-slate-100 dark:bg-slate-800/60 border border-slate-300/70 dark:border-slate-700">
-              <div class="font-bold text-sm">🔒 Réseau protégé</div>
-              <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">Pare-feu strict : seul le jeu est accessible de l'extérieur.</p>
+            <div class="mini-card">
+              <strong>🔒 Réseau protégé</strong>
+              <p>Pare-feu strict : seul le jeu est accessible de l'extérieur.</p>
             </div>
-            <div class="p-4 rounded-2xl bg-slate-100 dark:bg-slate-800/60 border border-slate-300/70 dark:border-slate-700">
-              <div class="font-bold text-sm">⚡ -50 % d'énergie</div>
-              <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">Coupure automatique 12 heures par jour la nuit et le matin.</p>
+            <div class="mini-card">
+              <strong>⚡ -50 % d'énergie</strong>
+              <p>Coupure automatique 12 heures par jour la nuit et le matin.</p>
             </div>
           </div>
-
-          <div class="pt-2 flex flex-wrap items-center gap-4">
-            <button type="button" onclick="openModal('valheim')" class="px-4 py-2 rounded-xl bg-indigo-600/15 text-indigo-800 dark:bg-indigo-500/15 dark:text-indigo-300 hover:bg-indigo-600/25 text-sm font-semibold transition">
-              🔍 Voir les coulisses
-            </button>
-            <a href="https://github.com/a-turkmen/valheim-optiplex-server" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-sm font-semibold text-indigo-700 dark:text-indigo-400 hover:underline">
-              Scripts sur GitHub <span>↗</span>
-            </a>
+          <div class="card-actions">
+            <button type="button" onclick="openModal('valheim')" class="btn-modal indigo">🔍 Voir les coulisses</button>
+            <a href="https://github.com/a-turkmen/valheim-optiplex-server" target="_blank" rel="noopener" class="link-gh">Scripts sur GitHub ↗</a>
           </div>
         </div>
       </article>
 
       <!-- PROJET 3 : ADGUARD HOME -->
-      <article class="reveal rounded-3xl bg-slate-200/70 dark:bg-slate-900 border border-slate-300/80 dark:border-slate-800 overflow-hidden shadow-lg grid lg:grid-cols-12">
-        <div class="lg:col-span-7 p-8 sm:p-10 space-y-6">
-          <div class="flex flex-wrap gap-2">
-            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-teal-100 text-teal-800 dark:bg-teal-500/15 dark:text-teal-300">Sobriété Numérique</span>
-            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-cyan-100 text-cyan-800 dark:bg-cyan-500/15 dark:text-cyan-300">Vie Privée</span>
-            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 dark:bg-emerald-500/15 dark:text-emerald-300">Mutualisation Serveur</span>
+      <article class="project-card reveal">
+        <div class="project-body">
+          <div class="tags">
+            <span class="tag t-teal">Sobriété Numérique</span>
+            <span class="tag t-cyan">Vie Privée</span>
+            <span class="tag t-green">Mutualisation Serveur</span>
           </div>
-          <h3 class="text-2xl sm:text-3xl font-bold">Bouclier anti-publicités & traqueurs réseau (AdGuard Home)</h3>
-          <p class="text-slate-600 dark:text-slate-400 leading-relaxed">
+          <h3>Bouclier anti-publicités & traqueurs réseau (AdGuard Home)</h3>
+          <p class="project-desc">
             Afin de rentabiliser pleinement les ressources du Dell OptiPlex recyclé, j'y ai déployé <strong>AdGuard Home</strong> : un filtre centralisé à l'entrée du réseau domestique qui bloque automatiquement les publicités intrusives, les pisteurs commerciaux et les sites malveillants pour tous les appareils connectés (téléphones, PC, TV), sans aucune installation requise sur chaque écran.
           </p>
-
-          <!-- Barre visuelle impact données -->
-          <div class="space-y-2 pt-2">
-            <div class="flex justify-between text-xs font-semibold">
+          <div>
+            <div class="bar-head">
               <span>Trafic web filtré à l'échelle du foyer</span>
-              <span class="text-teal-700 dark:text-teal-400">~25 % de requêtes publicitaires bloquées</span>
+              <span class="c-teal">~25 % de requêtes publicitaires bloquées</span>
             </div>
-            <div class="w-full h-2.5 bg-slate-300 dark:bg-slate-800 rounded-full overflow-hidden flex">
-              <div class="bg-brand-500 h-full" style="width: 75%" title="Contenu utile"></div>
-              <div class="bg-rose-500 h-full" style="width: 25%" title="Publicités et traqueurs bloqués"></div>
+            <div class="bar-track">
+              <div style="width: 75%; background: #10b981;"></div>
+              <div style="width: 25%; background: #f43f5e;"></div>
             </div>
-            <div class="flex justify-between text-[11px] text-slate-500">
+            <div class="bar-caption">
               <span>🟢 Contenu légitime chargé plus vite</span>
               <span>🔴 Publicités & pisteurs bloqués avant téléchargement</span>
             </div>
           </div>
-
-          <div class="pt-2 flex flex-wrap items-center gap-4">
-            <button type="button" onclick="openModal('adguard')" class="px-4 py-2 rounded-xl bg-teal-600/15 text-teal-800 dark:bg-teal-500/15 dark:text-teal-300 hover:bg-teal-600/25 text-sm font-semibold transition">
-              🔍 Voir les coulisses
-            </button>
-            <a href="https://github.com/a-turkmen" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-sm font-semibold text-teal-700 dark:text-teal-400 hover:underline">
-              Profil GitHub <span>↗</span>
-            </a>
+          <div class="card-actions">
+            <button type="button" onclick="openModal('adguard')" class="btn-modal teal">🔍 Voir les coulisses</button>
+            <a href="https://github.com/a-turkmen" target="_blank" rel="noopener" class="link-gh">Profil GitHub ↗</a>
           </div>
         </div>
-
-        <!-- Carte Visuelle Droite Projet 3 -->
-        <div class="lg:col-span-5 bg-gradient-to-br from-teal-700 to-cyan-900 text-white p-8 sm:p-10 flex flex-col justify-between">
-          <div class="space-y-4">
-            <div class="text-4xl">🌐</div>
-            <h4 class="text-xl font-bold">Pourquoi c'est aussi du Green IT ?</h4>
-            <ul class="space-y-3 text-sm text-teal-50">
-              <li class="flex items-start gap-2"><span>✓</span><span><strong>Moins de données inutiles :</strong> Les bannières et vidéos publicitaires ne sont jamais téléchargées.</span></li>
-              <li class="flex items-start gap-2"><span>✓</span><span><strong>Navigation accélérée :</strong> Les pages web s'affichent plus vite et sollicitent moins la batterie des smartphones.</span></li>
-              <li class="flex items-start gap-2"><span>✓</span><span><strong>Protection universelle :</strong> Tous les appareils du réseau sont protégés en une seule configuration.</span></li>
+        <div class="side-panel panel-teal">
+          <div>
+            <div style="font-size: 2.25rem;">🌐</div>
+            <h4>Pourquoi c'est aussi du Green IT ?</h4>
+            <ul class="check-list">
+              <li><span>✓</span><span><strong>Moins de données inutiles :</strong> Les bannières et vidéos publicitaires ne sont jamais téléchargées.</span></li>
+              <li><span>✓</span><span><strong>Navigation accélérée :</strong> Les pages web s'affichent plus vite et sollicitent moins la batterie des smartphones.</span></li>
+              <li><span>✓</span><span><strong>Protection universelle :</strong> Tous les appareils du réseau sont protégés en une seule configuration.</span></li>
             </ul>
           </div>
-          <div class="mt-8 pt-6 border-t border-white/20 text-xs text-teal-100">
-            Mutualisation intelligente : un seul PC recyclé assure plusieurs services utiles.
-          </div>
+          <div class="panel-foot">Mutualisation intelligente : un seul PC recyclé assure plusieurs services utiles.</div>
         </div>
       </article>
     </div>
   </section>
 
-  <!-- Section À Propos & Éco-conception -->
-  <section id="apropos" class="py-20 reveal">
-    <div class="max-w-4xl mx-auto px-6 text-center space-y-6">
-      <h2 class="text-3xl font-extrabold">À propos de ma démarche</h2>
-      <p class="text-lg text-slate-600 dark:text-slate-400 leading-relaxed">
+  <section id="apropos" class="reveal">
+    <div class="container-sm">
+      <h2>À propos de ma démarche</h2>
+      <p class="about-text">
         En 3ᵉ année de <strong>BUT Réseaux & Télécommunications</strong>, je suis convaincu que les métiers de l'infrastructure numérique doivent intégrer la sobriété matérielle et énergétique. Mon objectif : concevoir des systèmes fiables, sécurisés et durables en tirant le meilleur parti de chaque équipement.
       </p>
-
-      <!-- Encart subtil Communication / Éco-conception du site -->
-      <div class="max-w-2xl mx-auto mt-8 p-5 rounded-2xl bg-brand-50/90 dark:bg-brand-500/5 border border-brand-500/25 text-xs text-slate-700 dark:text-slate-400 leading-relaxed">
-        <strong class="text-brand-700 dark:text-brand-400">🌿 Note d'éco-conception :</strong> Ce portfolio applique les mêmes principes que mes projets. Construit sans images lourdes ni vidéos superflues (&lt; 30 Ko), il associe une palette verte dédiée au <em>Green IT</em>, un fond contrasté reposant pour la vue et un mode sombre permettant de réduire la consommation des écrans OLED.
+      <div class="eco-note">
+        <strong class="c-emerald">🌿 Note d'éco-conception :</strong> Ce portfolio applique les mêmes principes que mes projets. Codé en pur HTML/CSS/JS statique sans polices externes ni images lourdes (<strong>&lt; 22 Ko au total</strong>, 1 seule requête serveur), il associe une palette verte dédiée au <em>Green IT</em>, un fond reposant pour la vue et un mode sombre permettant de réduire la consommation des écrans OLED.
       </div>
-
-      <div class="pt-4 flex justify-center gap-4">
-        <a href="https://github.com/a-turkmen" target="_blank" rel="noopener" class="px-6 py-3 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-semibold hover:opacity-90 transition">
-          Voir tous mes dépôts GitHub
-        </a>
+      <div style="margin-top: 1.5rem;">
+        <a href="https://github.com/a-turkmen" target="_blank" rel="noopener" class="btn-primary" style="display:inline-block;">Voir tous mes dépôts GitHub</a>
       </div>
     </div>
   </section>
 
-  <footer class="py-8 border-t border-slate-300/70 dark:border-slate-800 text-center text-sm text-slate-500">
+  <footer>
     © 2026 Alihan T. — Portfolio BUT3 Réseaux & Télécommunications
   </footer>
 
-  <!-- Fenêtre Modale "Coulisses du projet" -->
-  <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 backdrop-blur-xs p-4">
-    <div class="bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl space-y-5 relative">
-      <button type="button" onclick="closeModal()" aria-label="Fermer" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-slate-200 dark:bg-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700 transition">✕</button>
-      <div id="modal-badge" class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-brand-100 text-brand-700 dark:bg-brand-500/15 dark:text-brand-300"></div>
-      <h3 id="modal-title" class="text-2xl font-bold"></h3>
-      <p id="modal-desc" class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed"></p>
-      <ul id="modal-points" class="space-y-2.5 text-sm bg-slate-200/70 dark:bg-slate-800/60 p-4 rounded-2xl"></ul>
-      <div class="pt-2 flex justify-end gap-3">
-        <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 text-sm font-semibold hover:opacity-90 transition">Fermer</button>
-        <a id="modal-link" href="#" target="_blank" rel="noopener" class="px-4 py-2 rounded-xl bg-brand-600 text-white text-sm font-semibold hover:bg-brand-700 transition">Voir le code / guide ↗</a>
+  <!-- Modale -->
+  <div id="project-modal" class="modal-backdrop">
+    <div class="modal-box">
+      <button type="button" onclick="closeModal()" aria-label="Fermer" class="modal-close">✕</button>
+      <div><span id="modal-badge" class="badge-pill"></span></div>
+      <h3 id="modal-title" style="font-size:1.45rem; font-weight:700;"></h3>
+      <p id="modal-desc" style="font-size:0.875rem; color:var(--text-muted);"></p>
+      <ul id="modal-points" class="modal-list"></ul>
+      <div class="modal-actions">
+        <button type="button" onclick="closeModal()" class="btn-secondary" style="padding:0.5rem 1rem; font-size:0.875rem;">Fermer</button>
+        <a id="modal-link" href="#" target="_blank" rel="noopener" class="btn-primary" style="padding:0.5rem 1rem; font-size:0.875rem;">Voir le code / guide ↗</a>
       </div>
     </div>
   </div>
 
-  <!-- Scripts Interactifs -->
   <script>
-    // 1. Dark / Light Mode
     const btn = document.getElementById('theme-toggle');
     const icon = document.getElementById('theme-icon');
     const html = document.documentElement;
-
     btn.addEventListener('click', () => {
       html.classList.toggle('dark');
       icon.textContent = html.classList.contains('dark') ? '☀️' : '🌙';
     });
 
-    // 2. Apparition fluide au défilement (Scroll Reveal)
     const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-        }
-      });
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
     }, { threshold: 0.12 });
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
-    // 3. Compteurs animés au chargement
     document.querySelectorAll('.counter').forEach(counter => {
       const target = +counter.dataset.target;
       const prefix = counter.dataset.prefix || '';
@@ -423,15 +477,11 @@
       const step = Math.max(1, Math.ceil(target / 30));
       const timer = setInterval(() => {
         current += step;
-        if (current >= target) {
-          current = target;
-          clearInterval(timer);
-        }
+        if (current >= target) { current = target; clearInterval(timer); }
         counter.textContent = `${prefix}${current}${suffix}`;
       }, 35);
     });
 
-    // 4. Interrupteur Avant / Après Lenovo
     const btnBefore = document.getElementById('btn-lenovo-before');
     const btnAfter = document.getElementById('btn-lenovo-after');
     const bootLabel = document.getElementById('lenovo-boot-label');
@@ -440,44 +490,41 @@
     const batBar = document.getElementById('lenovo-bat-bar');
 
     btnBefore.addEventListener('click', () => {
-      btnBefore.className = 'px-3 py-1.5 rounded-lg bg-rose-600 text-white shadow-sm transition';
-      btnAfter.className = 'px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-400 transition';
+      btnBefore.className = 'toggle-btn active-red';
+      btnAfter.className = 'toggle-btn';
       bootLabel.textContent = '45 secondes (Disque dur lent)';
-      bootLabel.className = 'text-rose-600 dark:text-rose-400';
+      bootLabel.style.color = '#e11d48';
       bootBar.style.width = '28%';
-      bootBar.className = 'bg-rose-500 h-full rounded-full transition-all duration-500';
+      bootBar.style.background = '#f43f5e';
       batLabel.textContent = '~1h30 (Batterie usée + GPU actif : 18 W)';
-      batLabel.className = 'text-rose-600 dark:text-rose-400';
+      batLabel.style.color = '#e11d48';
       batBar.style.width = '25%';
-      batBar.className = 'bg-rose-500 h-full rounded-full transition-all duration-500';
+      batBar.style.background = '#f43f5e';
     });
 
     btnAfter.addEventListener('click', () => {
-      btnAfter.className = 'px-3 py-1.5 rounded-lg bg-brand-600 text-white shadow-sm transition';
-      btnBefore.className = 'px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-400 transition';
+      btnAfter.className = 'toggle-btn active-green';
+      btnBefore.className = 'toggle-btn';
       bootLabel.textContent = '12 secondes (4x plus rapide)';
-      bootLabel.className = 'text-brand-600 dark:text-brand-400';
+      bootLabel.style.color = '';
       bootBar.style.width = '88%';
-      bootBar.className = 'bg-brand-500 h-full rounded-full transition-all duration-500';
+      bootBar.style.background = '#10b981';
       batLabel.textContent = '~6 heures (Conso : 4 à 8 W)';
-      batLabel.className = 'text-brand-600 dark:text-brand-400';
+      batLabel.style.color = '';
       batBar.style.width = '90%';
-      batBar.className = 'bg-teal-500 h-full rounded-full transition-all duration-500';
+      batBar.style.background = '#14b8a6';
     });
 
-    // 5. Horloge Circulaire 24h Valheim
     const ticksGroup = document.getElementById('clock-ticks');
     for (let i = 0; i < 24; i++) {
-      const angle = i * 15;
-      const isMajor = i % 6 === 0;
       const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
       line.setAttribute('x1', '110');
-      line.setAttribute('y1', isMajor ? '22' : '25');
+      line.setAttribute('y1', i % 6 === 0 ? '22' : '25');
       line.setAttribute('x2', '110');
       line.setAttribute('y2', '31');
-      line.setAttribute('stroke', isMajor ? '#f8fafc' : '#64748b');
-      line.setAttribute('stroke-width', isMajor ? '2' : '1.2');
-      line.setAttribute('transform', `rotate(${angle} 110 110)`);
+      line.setAttribute('stroke', i % 6 === 0 ? '#f8fafc' : '#64748b');
+      line.setAttribute('stroke-width', i % 6 === 0 ? '2' : '1.2');
+      line.setAttribute('transform', `rotate(${i * 15} 110 110)`);
       ticksGroup.appendChild(line);
     }
 
@@ -490,50 +537,32 @@
 
     function updateClock(h) {
       const hourStr = String(h).padStart(2, '0') + 'h00';
-      // 00h en haut (0°), 06h à droite (90°), 12h en bas (180°), 18h à gauche (270°)
-      // Note : sur le cadran, la moitié droite (0° -> 180°) représente l'état actif et la moitié gauche (180° -> 360°) la veille
-      // Pour que l'aiguille pointe dans la bonne moitié visuelle : 12h->00h à droite (0° à 180°) et 00h->12h à gauche (180° à 360°)
       const mappedAngle = h >= 12 ? (h - 12) * 15 : 180 + h * 15;
       clockHand.setAttribute('transform', `rotate(${mappedAngle} 110 110)`);
       clockCenterTime.textContent = hourStr;
-
       const handLine = clockHand.querySelector('line');
       const handDot = clockHand.querySelector('circle');
-
       if (h >= 12) {
         handLine.setAttribute('stroke', '#34d399');
         handDot.setAttribute('fill', '#10b981');
         badge.textContent = `⚡ En ligne (${hourStr})`;
-        badge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30';
+        badge.style.background = 'rgba(16,185,129,0.2)';
+        badge.style.color = '#6ee7b7';
         desc.innerHTML = `À <strong>${hourStr}</strong>, le serveur est actif et prêt pour les joueurs. Il s'éteindra automatiquement à minuit.`;
       } else {
         handLine.setAttribute('stroke', '#94a3b8');
         handDot.setAttribute('fill', '#64748b');
         badge.textContent = `💤 Éteint — 0 W (${hourStr})`;
-        badge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-slate-600/40 text-slate-300 border border-slate-400/30';
+        badge.style.background = 'rgba(100,116,139,0.35)';
+        badge.style.color = '#cbd5e1';
         desc.innerHTML = `À <strong>${hourStr}</strong>, le serveur est complètement éteint (0 W consommé). Il redémarrera seul à 12h00.`;
       }
     }
-
-    // Adapter les repères du cadran pour correspondre à 12h en haut et 00h en bas
-    const svgTexts = clockSvg.querySelectorAll('text');
-    svgTexts[0].textContent = '12h'; // haut (0°)
-    svgTexts[1].textContent = '18h'; // droite (90°)
-    svgTexts[2].textContent = '00h'; // bas (180°)
-    svgTexts[3].textContent = '06h'; // gauche (270°)
-
     updateClock(18);
-
-    slider.addEventListener('input', (e) => {
-      updateClock(parseInt(e.target.value, 10));
-    });
-
-    // Permet aussi de cliquer directement sur l'horloge SVG
+    slider.addEventListener('input', (e) => updateClock(parseInt(e.target.value, 10)));
     clockSvg.addEventListener('click', (e) => {
       const rect = clockSvg.getBoundingClientRect();
-      const x = e.clientX - rect.left - rect.width / 2;
-      const y = e.clientY - rect.top - rect.height / 2;
-      let deg = Math.atan2(y, x) * (180 / Math.PI) + 90;
+      let deg = Math.atan2(e.clientY - rect.top - rect.height / 2, e.clientX - rect.left - rect.width / 2) * (180 / Math.PI) + 90;
       if (deg < 0) deg += 360;
       const step = Math.round(deg / 15) % 24;
       const h = step < 12 ? step + 12 : step - 12;
@@ -541,7 +570,6 @@
       updateClock(h);
     });
 
-    // 6. Modale "Coulisses du projet"
     const modalData = {
       lenovo: {
         badge: '💻 Coulisses — Reconditionnement PC',
@@ -584,15 +612,11 @@
       document.getElementById('modal-badge').textContent = data.badge;
       document.getElementById('modal-title').textContent = data.title;
       document.getElementById('modal-desc').textContent = data.desc;
-      document.getElementById('modal-points').innerHTML = data.points.map(p => `<li class="flex items-start gap-2"><span>•</span><span>${p}</span></li>`).join('');
+      document.getElementById('modal-points').innerHTML = data.points.map(p => `<li style="display:flex; gap:0.5rem;"><span>•</span><span>${p}</span></li>`).join('');
       document.getElementById('modal-link').href = data.link;
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
+      modal.classList.add('open');
     }
-    function closeModal() {
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
+    function closeModal() { modal.classList.remove('open'); }
     modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
   </script>
 </body>
