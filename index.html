@@ -3,622 +3,648 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Portfolio — Alihan T. | Green IT, Réseaux & Systèmes</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27><text y=%27.9em%27 font-size=%2790%27>🌱</text></svg>" />
+  <title>Alihan T. — Portfolio Green IT & Infrastructure</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌱</text></svg>" />
   <style>
     :root {
-      --bg-body: rgba(226, 232, 240, 0.72);
-      --bg-nav: rgba(226, 232, 240, 0.88);
-      --bg-section: #f1f5f9;
-      --bg-card: #f8fafc;
-      --bg-card-inner: rgba(226, 232, 240, 0.72);
-      --bg-pill: rgba(203, 213, 225, 0.65);
-      --text-main: #1e293b;
-      --text-muted: #475569;
-      --text-subtle: #64748b;
-      --border-color: rgba(203, 213, 225, 0.85);
-      --brand: #059669;
-      --brand-hover: #047857;
-      --brand-light: #10b981;
-      --shadow: 0 12px 28px -8px rgba(15, 23, 42, 0.08);
+      --bg: #E6E8E3;
+      --surface: #ECEEE9;
+      --ink: #161917;
+      --ink-muted: #4E5651;
+      --accent: #2B4336;
+      --accent-soft: #D5DDD6;
+      --shadow-light: rgba(255, 255, 255, 0.78);
+      --shadow-dark: rgba(163, 171, 164, 0.55);
+      --inset-light: rgba(255, 255, 255, 0.7);
+      --inset-dark: rgba(163, 171, 164, 0.48);
     }
 
     html.dark {
-      --bg-body: #020617;
-      --bg-nav: rgba(2, 6, 23, 0.88);
-      --bg-section: rgba(15, 23, 42, 0.55);
-      --bg-card: #0f172a;
-      --bg-card-inner: rgba(30, 41, 59, 0.65);
-      --bg-pill: #1e293b;
-      --text-main: #f1f5f9;
-      --text-muted: #94a3b8;
-      --text-subtle: #64748b;
-      --border-color: #1e293b;
-      --brand: #10b981;
-      --brand-hover: #059669;
-      --brand-light: #34d399;
-      --shadow: 0 16px 32px -10px rgba(0, 0, 0, 0.5);
+      --bg: #161D19;
+      --surface: #1B241F;
+      --ink: #ECEEE9;
+      --ink-muted: #9BA69F;
+      --accent: #8EA488;
+      --accent-soft: #243029;
+      --shadow-light: rgba(38, 50, 43, 0.65);
+      --shadow-dark: rgba(10, 14, 12, 0.75);
+      --inset-light: rgba(38, 50, 43, 0.5);
+      --inset-dark: rgba(10, 14, 12, 0.7);
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background: var(--bg-body); color: var(--text-main); line-height: 1.6; transition: background 0.3s, color 0.3s; }
+    html { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      transition: background 0.3s ease, color 0.3s ease;
+      padding-bottom: 5rem;
+    }
+    @media (min-width: 768px) { body { padding-bottom: 0; } }
+
     a { color: inherit; text-decoration: none; }
     button { font: inherit; cursor: pointer; border: none; background: none; color: inherit; }
 
-    .container { max-width: 72rem; margin: 0 auto; padding: 0 1.5rem; }
-    .container-sm { max-width: 54rem; margin: 0 auto; padding: 0 1.5rem; }
+    /* Neumorphic Surfaces */
+    .neu-card {
+      background: var(--surface);
+      border-radius: 1.5rem;
+      box-shadow: 8px 8px 18px var(--shadow-dark), -8px -8px 18px var(--shadow-light);
+    }
+    .neu-inset {
+      background: var(--bg);
+      border-radius: 1rem;
+      box-shadow: inset 4px 4px 9px var(--inset-dark), inset -4px -4px 9px var(--inset-light);
+    }
+    .neu-btn {
+      background: var(--surface);
+      border-radius: 0.9rem;
+      box-shadow: 5px 5px 11px var(--shadow-dark), -5px -5px 11px var(--shadow-light);
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+    }
+    .neu-btn:active {
+      box-shadow: inset 3px 3px 7px var(--inset-dark), inset -3px -3px 7px var(--inset-light);
+      transform: scale(0.98);
+    }
 
-    /* Nav */
-    nav { position: sticky; top: 0; z-index: 40; backdrop-filter: blur(12px); background: var(--bg-nav); border-bottom: 1px solid var(--border-color); }
-    .nav-inner { height: 4rem; display: flex; align-items: center; justify-content: space-between; }
-    .logo { font-weight: 800; font-size: 1.125rem; display: flex; align-items: center; gap: 0.6rem; letter-spacing: -0.02em; }
-    .logo-dot { width: 0.75rem; height: 0.75rem; border-radius: 999px; background: var(--brand-light); box-shadow: 0 0 10px rgba(16, 185, 129, 0.5); }
-    .nav-links { display: flex; align-items: center; gap: 1.5rem; font-size: 0.875rem; font-weight: 500; }
-    .nav-links a:hover { color: var(--brand); }
-    .theme-btn { padding: 0.45rem 0.6rem; border-radius: 0.6rem; background: var(--bg-pill); transition: opacity 0.2s; }
-    .theme-btn:hover { opacity: 0.85; }
+    /* Top Navbar (Desktop) & Bottom Dock (Mobile Web App) */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--bg);
+      padding: 1rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 72rem;
+      width: 100%;
+      margin: 0 auto;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+    }
+    .brand-dot {
+      width: 0.65rem;
+      height: 0.65rem;
+      border-radius: 999px;
+      background: var(--accent);
+    }
 
-    /* Hero */
-    header { padding: 5rem 0 6rem; }
-    .hero-grid { display: grid; gap: 3rem; align-items: center; }
-    @media (min-width: 1024px) { .hero-grid { grid-template-columns: 7fr 5fr; } }
-    .badge-pill { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.35rem 0.85rem; border-radius: 999px; font-size: 0.75rem; font-weight: 600; background: rgba(16, 185, 129, 0.14); color: var(--brand); border: 1px solid rgba(16, 185, 129, 0.28); }
-    h1 { font-size: clamp(2.25rem, 4.5vw, 3.6rem); font-weight: 800; line-height: 1.12; letter-spacing: -0.03em; margin: 1.25rem 0; }
-    .gradient-text { background: linear-gradient(90deg, #059669, #14b8a6); -webkit-background-clip: text; color: transparent; }
-    html.dark .gradient-text { background: linear-gradient(90deg, #10b981, #2dd4bf); -webkit-background-clip: text; }
-    .hero-desc { font-size: 1.125rem; color: var(--text-muted); max-width: 40rem; margin-bottom: 1.75rem; }
-    .btn-group { display: flex; flex-wrap: wrap; gap: 0.9rem; }
-    .btn-primary { padding: 0.8rem 1.5rem; border-radius: 0.8rem; background: #059669; color: #fff; font-weight: 600; box-shadow: 0 8px 20px -4px rgba(16, 185, 129, 0.35); transition: background 0.2s; }
-    .btn-primary:hover { background: #047857; }
-    .btn-secondary { padding: 0.8rem 1.5rem; border-radius: 0.8rem; background: var(--bg-card); border: 1px solid var(--border-color); font-weight: 600; transition: border-color 0.2s; }
-    .btn-secondary:hover { border-color: var(--brand-light); }
+    .nav-tabs {
+      position: fixed;
+      bottom: 0.75rem;
+      left: 0.75rem;
+      right: 0.75rem;
+      z-index: 40;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.35rem;
+      padding: 0.4rem;
+      border-radius: 1.25rem;
+      background: var(--surface);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.18);
+    }
+    @media (min-width: 768px) {
+      .nav-tabs {
+        position: static;
+        display: inline-flex;
+        gap: 0.4rem;
+        padding: 0.35rem;
+        box-shadow: inset 4px 4px 8px var(--inset-dark), inset -4px -4px 8px var(--inset-light);
+      }
+    }
 
-    /* Stats Card */
-    .stats-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 1.5rem; padding: 2rem; box-shadow: var(--shadow); }
-    .stats-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; }
-    .stats-title { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-subtle); }
-    .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
-    .stat-box { background: var(--bg-card-inner); padding: 1rem; border-radius: 1rem; }
-    .stat-num { font-size: 1.85rem; font-weight: 800; line-height: 1.1; }
-    .c-emerald { color: #059669; } html.dark .c-emerald { color: #10b981; }
-    .c-teal { color: #0d9488; } html.dark .c-teal { color: #14b8a6; }
-    .c-amber { color: #d97706; } html.dark .c-amber { color: #f59e0b; }
-    .c-indigo { color: #4f46e5; } html.dark .c-indigo { color: #6366f1; }
-    .stat-label { font-size: 0.75rem; color: var(--text-muted); margin-top: 0.35rem; }
-    .stats-footer { margin-top: 1.25rem; padding-top: 0.9rem; border-top: 1px solid var(--border-color); display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--text-subtle); }
+    .tab-btn {
+      padding: 0.55rem 0.85rem;
+      border-radius: 0.9rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.15rem;
+      transition: all 0.2s ease;
+    }
+    @media (min-width: 768px) {
+      .tab-btn {
+        flex-direction: row;
+        gap: 0.45rem;
+        font-size: 0.85rem;
+        padding: 0.5rem 1.1rem;
+      }
+    }
+    .tab-btn.active {
+      background: var(--accent);
+      color: var(--bg);
+      box-shadow: 3px 3px 8px var(--shadow-dark);
+    }
 
-    /* Projects */
-    #projets { padding: 5rem 0; background: var(--bg-section); border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color); }
-    .section-intro { max-width: 42rem; margin-bottom: 3.5rem; }
-    .section-intro h2 { font-size: clamp(1.85rem, 3vw, 2.35rem); font-weight: 800; letter-spacing: -0.02em; }
-    .section-intro p { color: var(--text-muted); font-size: 1.1rem; margin-top: 0.75rem; }
+    .top-actions { display: flex; align-items: center; gap: 0.65rem; }
+    .icon-btn { width: 2.5rem; height: 2.5rem; display: flex; align-items: center; justify-content: center; font-size: 1rem; }
 
-    .project-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 1.5rem; overflow: hidden; box-shadow: var(--shadow); display: grid; margin-bottom: 3.5rem; }
-    .project-card:last-child { margin-bottom: 0; }
-    @media (min-width: 1024px) { .project-card { grid-template-columns: 7fr 5fr; } .project-card.reverse { grid-template-columns: 5fr 7fr; } }
-    .project-body { padding: 2rem; display: flex; flex-direction: column; gap: 1.25rem; }
-    @media (min-width: 640px) { .project-body { padding: 2.5rem; } }
-    .tags-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.6rem; }
-    .tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-    .tag { padding: 0.25rem 0.75rem; border-radius: 999px; font-size: 0.75rem; font-weight: 600; }
-    .t-green { background: #d1fae5; color: #065f46; } html.dark .t-green { background: rgba(16,185,129,0.15); color: #6ee7b7; }
-    .t-blue { background: #dbeafe; color: #1e40af; } html.dark .t-blue { background: rgba(59,130,246,0.15); color: #93c5fd; }
-    .t-purple { background: #f3e8ff; color: #6b21a8; } html.dark .t-purple { background: rgba(168,85,247,0.15); color: #d8b4fe; }
-    .t-indigo { background: #e0e7ff; color: #3730a3; } html.dark .t-indigo { background: rgba(99,102,241,0.15); color: #a5b4fc; }
-    .t-rose { background: #ffe4e6; color: #9f1239; } html.dark .t-rose { background: rgba(244,63,94,0.15); color: #fda4af; }
-    .t-teal { background: #ccfbf1; color: #115e59; } html.dark .t-teal { background: rgba(20,184,166,0.15); color: #5eead4; }
-    .t-cyan { background: #cffafe; color: #155e75; } html.dark .t-cyan { background: rgba(6,182,212,0.15); color: #67e8f9; }
+    /* App Viewport */
+    main {
+      flex: 1;
+      max-width: 72rem;
+      width: 100%;
+      margin: 0 auto;
+      padding: 1rem 1.5rem 2.5rem;
+      display: flex;
+      align-items: center;
+    }
+    .view {
+      display: none;
+      width: 100%;
+      animation: fadeSlide 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .view.active { display: block; }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
 
-    .project-body h3 { font-size: clamp(1.45rem, 2.5vw, 1.85rem); font-weight: 700; line-height: 1.25; }
-    .project-desc { color: var(--text-muted); }
+    /* Editorial Typography */
+    .kicker {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+      display: inline-block;
+    }
+    .editorial-title {
+      font-size: clamp(2.1rem, 4.8vw, 3.85rem);
+      font-weight: 900;
+      line-height: 1.04;
+      letter-spacing: -0.035em;
+      text-transform: uppercase;
+      margin-bottom: 1.25rem;
+    }
+    .editorial-sub {
+      font-size: 1.05rem;
+      color: var(--ink-muted);
+      max-width: 36rem;
+      line-height: 1.6;
+      margin-bottom: 2rem;
+    }
 
-    /* Toggle Lenovo */
-    .toggle-group { display: inline-flex; background: var(--bg-pill); padding: 0.25rem; border-radius: 0.75rem; font-size: 0.75rem; font-weight: 600; }
-    .toggle-btn { padding: 0.35rem 0.75rem; border-radius: 0.55rem; color: var(--text-muted); transition: all 0.2s; }
-    .toggle-btn.active-green { background: #059669; color: #fff; }
-    .toggle-btn.active-red { background: #e11d48; color: #fff; }
+    /* Grids */
+    .split-grid { display: grid; gap: 2rem; align-items: stretch; }
+    @media (min-width: 900px) { .split-grid { grid-template-columns: 1.15fr 0.85fr; } }
 
-    /* Bars */
-    .metrics-box { background: var(--bg-card-inner); border: 1px solid var(--border-color); border-radius: 1rem; padding: 1rem; display: flex; flex-direction: column; gap: 0.9rem; }
-    .bar-head { display: flex; justify-content: space-between; font-size: 0.75rem; font-weight: 600; margin-bottom: 0.35rem; }
-    .bar-track { width: 100%; height: 0.6rem; background: rgba(148, 163, 184, 0.3); border-radius: 999px; overflow: hidden; display: flex; }
-    .bar-fill { height: 100%; border-radius: 999px; transition: width 0.5s ease, background 0.3s; }
-    .bar-caption { display: flex; justify-content: space-between; font-size: 0.7rem; color: var(--text-subtle); margin-top: 0.3rem; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+    .kpi-box { padding: 1.25rem; display: flex; flex-direction: column; justify-content: space-between; }
+    .kpi-val { font-size: 2rem; font-weight: 900; letter-spacing: -0.03em; color: var(--accent); }
+    .kpi-lbl { font-size: 0.78rem; color: var(--ink-muted); margin-top: 0.35rem; line-height: 1.35; }
 
-    /* Mini grid Valheim */
-    .mini-grid { display: grid; gap: 0.85rem; }
-    @media (min-width: 640px) { .mini-grid { grid-template-columns: repeat(3, 1fr); } }
-    .mini-card { background: var(--bg-card-inner); border: 1px solid var(--border-color); border-radius: 1rem; padding: 0.9rem; }
-    .mini-card strong { display: block; font-size: 0.85rem; margin-bottom: 0.25rem; }
-    .mini-card p { font-size: 0.75rem; color: var(--text-muted); }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 0.85rem; }
+    .btn-solid {
+      background: var(--accent);
+      color: var(--bg);
+      padding: 0.85rem 1.5rem;
+      border-radius: 0.9rem;
+      font-weight: 700;
+      font-size: 0.9rem;
+      box-shadow: 5px 5px 12px var(--shadow-dark);
+      transition: opacity 0.2s;
+    }
+    .btn-solid:hover { opacity: 0.9; }
+    .btn-outline {
+      padding: 0.85rem 1.4rem;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
 
-    /* Actions */
-    .card-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; padding-top: 0.25rem; }
-    .btn-modal { padding: 0.5rem 1rem; border-radius: 0.75rem; font-size: 0.85rem; font-weight: 600; background: rgba(16, 185, 129, 0.15); color: var(--brand); transition: opacity 0.2s; }
-    .btn-modal.indigo { background: rgba(99, 102, 241, 0.15); color: #4338ca; } html.dark .btn-modal.indigo { color: #a5b4fc; }
-    .btn-modal.teal { background: rgba(20, 184, 166, 0.15); color: #0f766e; } html.dark .btn-modal.teal { color: #5eead4; }
-    .btn-modal:hover { opacity: 0.8; }
-    .link-gh { font-size: 0.875rem; font-weight: 600; color: var(--brand); }
-    .link-gh:hover { text-decoration: underline; }
+    /* Project Detail Layout */
+    .panel-pad { padding: 2rem; display: flex; flex-direction: column; justify-content: space-between; gap: 1.5rem; }
+    @media (min-width: 640px) { .panel-pad { padding: 2.5rem; } }
+    .proj-title { font-size: clamp(1.6rem, 3vw, 2.35rem); font-weight: 800; line-height: 1.15; letter-spacing: -0.025em; }
+    .proj-desc { color: var(--ink-muted); font-size: 0.98rem; line-height: 1.65; }
 
-    /* Side Panels */
-    .side-panel { color: #fff; padding: 2rem; display: flex; flex-direction: column; justify-content: space-between; }
-    @media (min-width: 640px) { .side-panel { padding: 2.5rem; } }
-    .panel-emerald { background: linear-gradient(135deg, #059669, #115e59); }
-    .panel-indigo { background: linear-gradient(135deg, #1e293b, #1e1b4b); order: 2; }
-    @media (min-width: 1024px) { .panel-indigo { order: 0; } }
-    .panel-teal { background: linear-gradient(135deg, #0f766e, #164e63); }
-    .side-panel h4 { font-size: 1.25rem; font-weight: 700; margin: 0.75rem 0; }
-    .check-list { list-style: none; display: flex; flex-direction: column; gap: 0.75rem; font-size: 0.875rem; opacity: 0.95; }
-    .check-list li { display: flex; gap: 0.5rem; align-items: flex-start; }
-    .panel-foot { margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid rgba(255,255,255,0.2); font-size: 0.75rem; opacity: 0.88; }
+    .spec-list { list-style: none; display: flex; flex-direction: column; gap: 0.85rem; }
+    .spec-item {
+      padding: 0.9rem 1.1rem;
+      display: flex;
+      gap: 0.75rem;
+      align-items: flex-start;
+      font-size: 0.88rem;
+    }
+    .spec-bullet { font-weight: 800; color: var(--accent); }
+
+    /* Interactive Controls */
+    .switch-bar {
+      display: inline-flex;
+      padding: 0.3rem;
+      gap: 0.3rem;
+      align-self: flex-start;
+    }
+    .switch-opt {
+      padding: 0.45rem 0.95rem;
+      border-radius: 0.75rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      transition: all 0.2s;
+    }
+    .switch-opt.on {
+      background: var(--accent);
+      color: var(--bg);
+      box-shadow: 2px 2px 6px var(--shadow-dark);
+    }
+
+    .meter-group { display: flex; flex-direction: column; gap: 1rem; padding: 1.25rem; }
+    .meter-head { display: flex; justify-content: space-between; font-size: 0.8rem; font-weight: 700; margin-bottom: 0.4rem; }
+    .meter-track { height: 0.65rem; border-radius: 999px; overflow: hidden; padding: 2px; }
+    .meter-fill { height: 100%; border-radius: 999px; background: var(--accent); transition: width 0.45s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s; }
 
     /* Clock */
-    .clock-wrap { display: flex; flex-direction: column; align-items: center; margin: 0.5rem 0; }
-    .clock-svg { width: 12rem; height: 12rem; cursor: pointer; user-select: none; }
-    .slider-input { width: 100%; accent-color: #34d399; cursor: pointer; margin: 0.6rem 0; }
-    .clock-desc { font-size: 0.75rem; background: rgba(255,255,255,0.1); border-radius: 0.75rem; padding: 0.75rem; color: #d1fae5; }
+    .clock-center { display: flex; flex-direction: column; align-items: center; gap: 1rem; }
+    .clock-svg { width: 13.5rem; height: 13.5rem; cursor: pointer; user-select: none; }
+    .range-neu { width: 100%; accent-color: var(--accent); cursor: pointer; }
+    .status-pill {
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
 
-    /* About & Footer */
-    #apropos { padding: 5rem 0; text-align: center; }
-    #apropos h2 { font-size: 1.85rem; font-weight: 800; margin-bottom: 1.25rem; }
-    .about-text { font-size: 1.1rem; color: var(--text-muted); max-width: 44rem; margin: 0 auto; }
-    .eco-note { max-width: 42rem; margin: 2rem auto; padding: 1.25rem; border-radius: 1rem; background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.25); font-size: 0.8rem; color: var(--text-muted); }
-    footer { padding: 2rem 0; border-top: 1px solid var(--border-color); text-align: center; font-size: 0.875rem; color: var(--text-subtle); }
-
-    /* Modal */
-    .modal-backdrop { position: fixed; inset: 0; z-index: 50; display: none; align-items: center; justify-content: center; background: rgba(2, 6, 23, 0.75); backdrop-filter: blur(4px); padding: 1rem; }
-    .modal-backdrop.open { display: flex; }
-    .modal-box { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 1.5rem; max-width: 32rem; width: 100%; padding: 2rem; position: relative; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.4); display: flex; flex-direction: column; gap: 1rem; }
-    .modal-close { position: absolute; top: 1.25rem; right: 1.25rem; width: 2rem; height: 2rem; border-radius: 999px; background: var(--bg-pill); display: flex; align-items: center; justify-content: center; }
-    .modal-list { list-style: none; background: var(--bg-card-inner); padding: 1rem; border-radius: 1rem; display: flex; flex-direction: column; gap: 0.65rem; font-size: 0.875rem; }
-    .modal-actions { display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 0.5rem; }
-
-    /* Reveal animation */
-    .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.65s ease-out, transform 0.65s ease-out; }
-    .reveal.visible { opacity: 1; transform: translateY(0); }
+    /* Footer Bar */
+    .app-footer {
+      max-width: 72rem;
+      width: 100%;
+      margin: 0 auto;
+      padding: 1rem 1.5rem 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+    }
   </style>
 </head>
 <body>
 
-  <nav>
-    <div class="container nav-inner">
-      <a href="#" class="logo"><span class="logo-dot"></span><span>Alihan T.</span></a>
-      <div class="nav-links">
-        <a href="#projets">Projets</a>
-        <a href="#apropos">Démarche</a>
-        <button id="theme-toggle" class="theme-btn" aria-label="Changer de thème" title="Mode clair / Mode sombre économe">
-          <span id="theme-icon">🌙</span>
-        </button>
-      </div>
-    </div>
-  </nav>
+  <!-- Barre de navigation Web App -->
+  <header class="topbar">
+    <button type="button" onclick="switchView('home')" class="brand">
+      <span class="brand-dot"></span>
+      <span>ALIHAN T.</span>
+    </button>
 
-  <header>
-    <div class="container hero-grid">
-      <div>
-        <div class="badge-pill">🌱 Informatique Durable & Infrastructure Réseau</div>
-        <h1>Donner une seconde vie au matériel grâce au <span class="gradient-text">numérique responsable</span>.</h1>
-        <p class="hero-desc">
-          Étudiant en <strong>BUT3 Réseaux & Télécommunications</strong>, je transforme d'anciens ordinateurs destinés au rebut en outils performants, autonomes et sobres en énergie.
-        </p>
-        <div class="btn-group">
-          <a href="#projets" class="btn-primary">Découvrir mes réalisations</a>
-          <a href="https://github.com/a-turkmen" target="_blank" rel="noopener" class="btn-secondary">Profil GitHub ↗</a>
-        </div>
-      </div>
+    <nav class="nav-tabs" aria-label="Navigation principale">
+      <button type="button" class="tab-btn active" data-view="home" onclick="switchView('home')">
+        <span>⌂</span><span>Synthèse</span>
+      </button>
+      <button type="button" class="tab-btn" data-view="lenovo" onclick="switchView('lenovo')">
+        <span>💻</span><span>Lenovo 2017</span>
+      </button>
+      <button type="button" class="tab-btn" data-view="valheim" onclick="switchView('valheim')">
+        <span>🛡️</span><span>Serveur 24h</span>
+      </button>
+      <button type="button" class="tab-btn" data-view="adguard" onclick="switchView('adguard')">
+        <span>🌐</span><span>AdGuard</span>
+      </button>
+    </nav>
 
-      <div class="stats-card">
-        <div class="stats-header">
-          <span class="stats-title">Impact concret</span>
-          <span class="badge-pill">Green IT</span>
-        </div>
-        <div class="stats-grid">
-          <div class="stat-box">
-            <div class="stat-num c-emerald"><span class="counter" data-target="2" data-suffix=" PC">0 PC</span></div>
-            <div class="stat-label">Sauvés du recyclage et remis en service</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-num c-teal"><span class="counter" data-target="50" data-prefix="-" data-suffix=" %">0 %</span></div>
-            <div class="stat-label">D'électricité consommée sur mon serveur</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-num c-amber"><span class="counter" data-target="6" data-prefix="~" data-suffix=" h">0 h</span></div>
-            <div class="stat-label">D'autonomie en cours sur un PC de 2017</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-num c-indigo"><span class="counter" data-target="25" data-prefix="~" data-suffix=" %">0 %</span></div>
-            <div class="stat-label">De publicités et traqueurs bloqués</div>
-          </div>
-        </div>
-        <div class="stats-footer">
-          <span>💻 Matériel reconditionné</span>
-          <span>➔</span>
-          <span>🐧 Optimisation Linux</span>
-          <span>➔</span>
-          <span>🌱 Sobriété</span>
-        </div>
-      </div>
+    <div class="top-actions">
+      <a href="https://github.com/a-turkmen" target="_blank" rel="noopener" class="neu-btn icon-btn" title="Profil GitHub" aria-label="Profil GitHub">↗</a>
+      <button type="button" id="theme-btn" class="neu-btn icon-btn" title="Changer d'ambiance" aria-label="Changer d'ambiance">🌙</button>
     </div>
   </header>
 
-  <section id="projets">
-    <div class="container">
-      <div class="section-intro reveal">
-        <h2>Trois réalisations concrètes, un même fil conducteur</h2>
-        <p>Testez les simulateurs interactifs ci-dessous pour visualiser concrètement l'impact de chaque optimisation.</p>
-      </div>
-
-      <!-- PROJET 1 : LENOVO -->
-      <article class="project-card reveal">
-        <div class="project-body">
-          <div class="tags-row">
-            <div class="tags">
-              <span class="tag t-green">Green IT</span>
-              <span class="tag t-blue">Mobilité Étudiante</span>
-            </div>
-            <div class="toggle-group">
-              <button type="button" id="btn-lenovo-before" class="toggle-btn">Avant (2017)</button>
-              <button type="button" id="btn-lenovo-after" class="toggle-btn active-green">Après rénovation</button>
-            </div>
-          </div>
-          <h3>Rénovation d'un PC portable Lenovo IdeaPad 320 (2017)</h3>
-          <p class="project-desc">
-            Plutôt que d'acheter un ordinateur neuf pour mes cours à l'université, j'ai modernisé mon PC vieux de près de 10 ans : remplacement du disque dur par un SSD rapide, passage à 8 Go de mémoire vive, installation d'une batterie haute capacité et coupure matérielle de la puce graphique énergivore inutile en prise de notes.
-          </p>
-          <div class="metrics-box">
-            <div>
-              <div class="bar-head">
-                <span>Temps de démarrage</span>
-                <span id="lenovo-boot-label" class="c-emerald">12 secondes (4x plus rapide)</span>
-              </div>
-              <div class="bar-track">
-                <div id="lenovo-boot-bar" class="bar-fill" style="width: 88%; background: #10b981;"></div>
-              </div>
-            </div>
-            <div>
-              <div class="bar-head">
-                <span>Autonomie sur batterie en cours</span>
-                <span id="lenovo-bat-label" class="c-emerald">~6 heures (Conso : 4 à 8 W)</span>
-              </div>
-              <div class="bar-track">
-                <div id="lenovo-bat-bar" class="bar-fill" style="width: 90%; background: #14b8a6;"></div>
-              </div>
-            </div>
-          </div>
-          <div class="card-actions">
-            <button type="button" onclick="openModal('lenovo')" class="btn-modal">🔍 Voir les coulisses</button>
-            <a href="https://github.com/a-turkmen/lenovo-ideapad-320-linux-upgrade" target="_blank" rel="noopener" class="link-gh">Guide sur GitHub ↗</a>
-          </div>
-        </div>
-        <div class="side-panel panel-emerald">
+  <main>
+    <!-- VUE 1 : SYNTHÈSE / ACCUEIL -->
+    <section id="view-home" class="view active">
+      <div class="split-grid">
+        <div class="neu-card panel-pad">
           <div>
-            <div style="font-size: 2.25rem;">💻</div>
-            <h4>Ce qui a été transformé</h4>
-            <ul class="check-list">
-              <li><span>✓</span><span><strong>Stockage SSD :</strong> Ouverture instantanée des logiciels de cours.</span></li>
-              <li><span>✓</span><span><strong>Mémoire 8 Go :</strong> Navigation fluide sans ralentissements.</span></li>
-              <li><span>✓</span><span><strong>Système léger (Debian 13) :</strong> Zéro logiciel inutile en arrière-plan.</span></li>
-              <li><span>✓</span><span><strong>Coupure carte graphique dédiée :</strong> Économie massive d'énergie en amphi.</span></li>
-            </ul>
-          </div>
-          <div class="panel-foot">Résultat : Une matinée entière de cours sans avoir besoin d'une prise électrique.</div>
-        </div>
-      </article>
-
-      <!-- PROJET 2 : VALHEIM OPTIPLEX -->
-      <article class="project-card reverse reveal">
-        <div class="side-panel panel-indigo">
-          <div>
-            <div style="display:flex; justify-content:space-between; align-items:center;">
-              <h4 style="margin:0;">Horloge 24 heures</h4>
-              <span id="valheim-status-badge" class="badge-pill" style="background:rgba(16,185,129,0.2); color:#6ee7b7;">⚡ En ligne</span>
-            </div>
-            <div class="clock-wrap">
-              <svg id="valheim-clock" viewBox="0 0 220 220" class="clock-svg">
-                <circle cx="110" cy="110" r="92" fill="#0f172a" stroke="#334155" stroke-width="2" />
-                <path d="M 110 110 L 110 22 A 88 88 0 0 0 110 198 Z" fill="#334155" opacity="0.65" />
-                <path d="M 110 110 L 110 22 A 88 88 0 0 1 110 198 Z" fill="#10b981" opacity="0.32" />
-                <g id="clock-ticks"></g>
-                <text x="110" y="14" text-anchor="middle" fill="#cbd5e1" font-size="10" font-weight="700">12h</text>
-                <text x="210" y="113" text-anchor="middle" fill="#6ee7b7" font-size="10" font-weight="700">18h</text>
-                <text x="110" y="214" text-anchor="middle" fill="#6ee7b7" font-size="10" font-weight="700">00h</text>
-                <text x="11" y="113" text-anchor="middle" fill="#cbd5e1" font-size="10" font-weight="700">06h</text>
-                <text x="152" y="88" text-anchor="middle" fill="#a7f3d0" font-size="8.5" font-weight="700">⚡ ACTIF</text>
-                <text x="152" y="100" text-anchor="middle" fill="#a7f3d0" font-size="7.5">12h → 00h</text>
-                <text x="68" y="88" text-anchor="middle" fill="#94a3b8" font-size="8.5" font-weight="700">💤 VEILLE</text>
-                <text x="68" y="100" text-anchor="middle" fill="#94a3b8" font-size="7.5">00h → 12h</text>
-                <g id="clock-hand" transform="rotate(90 110 110)">
-                  <line x1="110" y1="110" x2="110" y2="34" stroke="#34d399" stroke-width="3.5" stroke-linecap="round" />
-                  <circle cx="110" cy="34" r="5" fill="#10b981" stroke="#ffffff" stroke-width="1.5" />
-                </g>
-                <circle cx="110" cy="110" r="28" fill="#1e293b" stroke="#475569" stroke-width="2" />
-                <text id="clock-center-time" x="110" y="114" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="800">18h00</text>
-              </svg>
-            </div>
-            <input id="valheim-hour-slider" type="range" min="0" max="23" value="18" class="slider-input" aria-label="Choisir l'heure" />
-            <p id="valheim-status-desc" class="clock-desc">
-              À <strong>18h00</strong>, le serveur est actif et prêt pour les joueurs. Il s'éteindra automatiquement à minuit.
+            <span class="kicker">BUT3 Réseaux & Télécoms • Green IT</span>
+            <h1 class="editorial-title">Prolonger la vie du matériel.</h1>
+            <p class="editorial-sub">
+              Plutôt que de remplacer, j'optimise. Trois réalisations concrètes pour transformer d'anciens ordinateurs en outils autonomes, sécurisés et sobres en énergie.
             </p>
           </div>
-          <div class="panel-foot">Allumage automatique à midi via l'horloge interne et extinction propre à minuit.</div>
-        </div>
-        <div class="project-body">
-          <div class="tags">
-            <span class="tag t-purple">Recyclage Universitaire</span>
-            <span class="tag t-indigo">Auto-hébergement</span>
-            <span class="tag t-rose">Sécurité Réseau</span>
-          </div>
-          <h3>Serveur de jeu économe sur Dell OptiPlex 3020 recyclé</h3>
-          <p class="project-desc">
-            Récupéré lors d'une opération de recyclage informatique organisée par mon département <strong>BUT Réseaux & Télécoms</strong>, cet ancien PC de salle de TP de 2014 héberge désormais un monde multijoueur privé (Valheim) pour mon groupe d'amis, accessible depuis Internet de façon sécurisée.
-          </p>
-          <div class="mini-grid">
-            <div class="mini-card">
-              <strong>♻️ Zéro gaspillage</strong>
-              <p>Ancien poste de TP revalorisé au lieu d'être jeté.</p>
-            </div>
-            <div class="mini-card">
-              <strong>🔒 Réseau protégé</strong>
-              <p>Pare-feu strict : seul le jeu est accessible de l'extérieur.</p>
-            </div>
-            <div class="mini-card">
-              <strong>⚡ -50 % d'énergie</strong>
-              <p>Coupure automatique 12 heures par jour la nuit et le matin.</p>
-            </div>
-          </div>
-          <div class="card-actions">
-            <button type="button" onclick="openModal('valheim')" class="btn-modal indigo">🔍 Voir les coulisses</button>
-            <a href="https://github.com/a-turkmen/valheim-optiplex-server" target="_blank" rel="noopener" class="link-gh">Scripts sur GitHub ↗</a>
+          <div class="cta-row">
+            <button type="button" onclick="switchView('lenovo')" class="btn-solid">Explorer les projets →</button>
+            <a href="https://github.com/a-turkmen" target="_blank" rel="noopener" class="neu-btn btn-outline">Dépôts GitHub ↗</a>
           </div>
         </div>
-      </article>
 
-      <!-- PROJET 3 : ADGUARD HOME -->
-      <article class="project-card reveal">
-        <div class="project-body">
-          <div class="tags">
-            <span class="tag t-teal">Sobriété Numérique</span>
-            <span class="tag t-cyan">Vie Privée</span>
-            <span class="tag t-green">Mutualisation Serveur</span>
-          </div>
-          <h3>Bouclier anti-publicités & traqueurs réseau (AdGuard Home)</h3>
-          <p class="project-desc">
-            Afin de rentabiliser pleinement les ressources du Dell OptiPlex recyclé, j'y ai déployé <strong>AdGuard Home</strong> : un filtre centralisé à l'entrée du réseau domestique qui bloque automatiquement les publicités intrusives, les pisteurs commerciaux et les sites malveillants pour tous les appareils connectés (téléphones, PC, TV), sans aucune installation requise sur chaque écran.
-          </p>
+        <div class="neu-card panel-pad">
           <div>
-            <div class="bar-head">
-              <span>Trafic web filtré à l'échelle du foyer</span>
-              <span class="c-teal">~25 % de requêtes publicitaires bloquées</span>
-            </div>
-            <div class="bar-track">
-              <div style="width: 75%; background: #10b981;"></div>
-              <div style="width: 25%; background: #f43f5e;"></div>
-            </div>
-            <div class="bar-caption">
-              <span>🟢 Contenu légitime chargé plus vite</span>
-              <span>🔴 Publicités & pisteurs bloqués avant téléchargement</span>
+            <span class="kicker">Chiffres clés mesurés</span>
+            <div class="kpi-grid">
+              <div class="neu-inset kpi-box">
+                <div class="kpi-val">2 PC</div>
+                <div class="kpi-lbl">Revalorisés au lieu d'être jetés</div>
+              </div>
+              <div class="neu-inset kpi-box">
+                <div class="kpi-val">-50 %</div>
+                <div class="kpi-lbl">D'électricité sur le serveur</div>
+              </div>
+              <div class="neu-inset kpi-box">
+                <div class="kpi-val">~6 h</div>
+                <div class="kpi-lbl">D'autonomie sur un portable de 2017</div>
+              </div>
+              <div class="neu-inset kpi-box">
+                <div class="kpi-val">~25 %</div>
+                <div class="kpi-lbl">De publicités bloquées à la source</div>
+              </div>
             </div>
           </div>
-          <div class="card-actions">
-            <button type="button" onclick="openModal('adguard')" class="btn-modal teal">🔍 Voir les coulisses</button>
-            <a href="https://github.com/a-turkmen" target="_blank" rel="noopener" class="link-gh">Profil GitHub ↗</a>
+          <div class="neu-inset" style="padding: 0.9rem 1rem; font-size: 0.78rem; color: var(--ink-muted);">
+            <strong>Démarche :</strong> Éco-conception stricte — 3 couleurs, zéro dépendance externe, &lt; 35 Ko.
           </div>
         </div>
-        <div class="side-panel panel-teal">
+      </div>
+    </section>
+
+    <!-- VUE 2 : PROJET LENOVO -->
+    <section id="view-lenovo" class="view">
+      <div class="split-grid">
+        <div class="neu-card panel-pad">
           <div>
-            <div style="font-size: 2.25rem;">🌐</div>
-            <h4>Pourquoi c'est aussi du Green IT ?</h4>
-            <ul class="check-list">
-              <li><span>✓</span><span><strong>Moins de données inutiles :</strong> Les bannières et vidéos publicitaires ne sont jamais téléchargées.</span></li>
-              <li><span>✓</span><span><strong>Navigation accélérée :</strong> Les pages web s'affichent plus vite et sollicitent moins la batterie des smartphones.</span></li>
-              <li><span>✓</span><span><strong>Protection universelle :</strong> Tous les appareils du réseau sont protégés en une seule configuration.</span></li>
+            <span class="kicker">01 / Mobilité Étudiante</span>
+            <h2 class="proj-title">Lenovo IdeaPad 320 (2017)</h2>
+            <p class="proj-desc" style="margin-top: 0.85rem;">
+              Remise à neuf complète pour mes cours : passage au stockage SSD, ajout de mémoire vive et coupure matérielle de la puce graphique dédiée inutile en prise de notes.
+            </p>
+          </div>
+
+          <!-- Interrupteur Neumorphique Avant / Après -->
+          <div>
+            <div class="neu-inset switch-bar" style="margin-bottom: 1rem;">
+              <button type="button" id="sw-before" class="switch-opt">État 2017</button>
+              <button type="button" id="sw-after" class="switch-opt on">Après rénovation</button>
+            </div>
+
+            <div class="neu-inset meter-group">
+              <div>
+                <div class="meter-head">
+                  <span>Démarrage du système</span>
+                  <span id="lbl-boot" style="color: var(--accent);">12 sec (4× plus rapide)</span>
+                </div>
+                <div class="neu-inset meter-track">
+                  <div id="bar-boot" class="meter-fill" style="width: 88%;"></div>
+                </div>
+              </div>
+              <div>
+                <div class="meter-head">
+                  <span>Autonomie en amphithéâtre</span>
+                  <span id="lbl-bat" style="color: var(--accent);">~6h00 (4 à 8 W)</span>
+                </div>
+                <div class="neu-inset meter-track">
+                  <div id="bar-bat" class="meter-fill" style="width: 90%;"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="cta-row">
+            <a href="https://github.com/a-turkmen/lenovo-ideapad-320-linux-upgrade" target="_blank" rel="noopener" class="btn-solid">Documentation GitHub ↗</a>
+            <button type="button" onclick="switchView('valheim')" class="neu-btn btn-outline">Projet suivant →</button>
+          </div>
+        </div>
+
+        <div class="neu-card panel-pad">
+          <div>
+            <span class="kicker">Interventions réalisées</span>
+            <ul class="spec-list">
+              <li class="neu-inset spec-item"><span class="spec-bullet">01</span><span><strong>Stockage SSD & 8 Go RAM :</strong> Réactivité immédiate sans achat de PC neuf.</span></li>
+              <li class="neu-inset spec-item"><span class="spec-bullet">02</span><span><strong>Système Debian 13 léger :</strong> Aucun processus superflu en arrière-plan.</span></li>
+              <li class="neu-inset spec-item"><span class="spec-bullet">03</span><span><strong>Coupure GPU NVIDIA :</strong> Désactivation électrique au démarrage pour doubler l'autonomie.</span></li>
+              <li class="neu-inset spec-item"><span class="spec-bullet">04</span><span><strong>Entretien thermique :</strong> Pâte thermique renouvelée (-10 °C en charge).</span></li>
             </ul>
           </div>
-          <div class="panel-foot">Mutualisation intelligente : un seul PC recyclé assure plusieurs services utiles.</div>
+          <div style="font-size: 0.8rem; color: var(--ink-muted);">
+            Résultat : Une demi-journée complète de cours sans chargeur.
+          </div>
         </div>
-      </article>
-    </div>
-  </section>
-
-  <section id="apropos" class="reveal">
-    <div class="container-sm">
-      <h2>À propos de ma démarche</h2>
-      <p class="about-text">
-        En 3ᵉ année de <strong>BUT Réseaux & Télécommunications</strong>, je suis convaincu que les métiers de l'infrastructure numérique doivent intégrer la sobriété matérielle et énergétique. Mon objectif : concevoir des systèmes fiables, sécurisés et durables en tirant le meilleur parti de chaque équipement.
-      </p>
-      <div class="eco-note">
-        <strong class="c-emerald">🌿 Note d'éco-conception :</strong> Ce portfolio applique les mêmes principes que mes projets. Codé en pur HTML/CSS/JS statique sans polices externes ni images lourdes (<strong>&lt; 40 Ko au total</strong>, 1 seule requête serveur), il associe une palette verte dédiée au <em>Green IT</em>, un fond reposant pour la vue et un mode sombre permettant de réduire la consommation des écrans OLED.
       </div>
-      <div style="margin-top: 1.5rem;">
-        <a href="https://github.com/a-turkmen" target="_blank" rel="noopener" class="btn-primary" style="display:inline-block;">Voir tous mes dépôts GitHub</a>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <footer>
-    © 2026 Alihan T. — Portfolio BUT3 Réseaux & Télécommunications
+    <!-- VUE 3 : SERVEUR VALHEIM 24H -->
+    <section id="view-valheim" class="view">
+      <div class="split-grid">
+        <div class="neu-card panel-pad">
+          <div>
+            <span class="kicker">02 / Recyclage Universitaire</span>
+            <h2 class="proj-title">Serveur Dell OptiPlex 3020</h2>
+            <p class="proj-desc" style="margin-top: 0.85rem;">
+              Ancien ordinateur de salle de TP de 2014 récupéré à l'IUT, reconverti en serveur privé sécurisé qui s'éteint automatiquement la moitié de la journée.
+            </p>
+          </div>
+
+          <ul class="spec-list">
+            <li class="neu-inset spec-item"><span class="spec-bullet">♻️</span><span><strong>Zéro achat matériel :</strong> Revalorisation d'un poste destiné au rebut.</span></li>
+            <li class="neu-inset spec-item"><span class="spec-bullet">🔒</span><span><strong>Cloisonnement strict :</strong> Seul le port du jeu est ouvert sur la box Internet.</span></li>
+            <li class="neu-inset spec-item"><span class="spec-bullet">⏰</span><span><strong>Automatisation BIOS :</strong> Réveil à midi et extinction propre à minuit.</span></li>
+          </ul>
+
+          <div class="cta-row">
+            <a href="https://github.com/a-turkmen/valheim-optiplex-server" target="_blank" rel="noopener" class="btn-solid">Architecture & Scripts ↗</a>
+            <button type="button" onclick="switchView('adguard')" class="neu-btn btn-outline">Projet suivant →</button>
+          </div>
+        </div>
+
+        <div class="neu-card panel-pad">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span class="kicker" style="margin:0;">Simulateur 24h</span>
+            <span id="clock-badge" class="status-pill">⚡ En ligne</span>
+          </div>
+
+          <div class="clock-center">
+            <svg id="clock-svg" viewBox="0 0 220 220" class="clock-svg">
+              <circle cx="110" cy="110" r="94" fill="var(--bg)" />
+              <path d="M 110 110 L 110 20 A 90 90 0 0 1 110 200 Z" fill="var(--accent)" opacity="0.24" />
+              <g id="clock-ticks"></g>
+              <text x="110" y="14" text-anchor="middle" fill="var(--ink)" font-size="10" font-weight="800">12h</text>
+              <text x="208" y="113" text-anchor="middle" fill="var(--accent)" font-size="10" font-weight="800">18h</text>
+              <text x="110" y="214" text-anchor="middle" fill="var(--ink)" font-size="10" font-weight="800">00h</text>
+              <text x="12" y="113" text-anchor="middle" fill="var(--ink-muted)" font-size="10" font-weight="800">06h</text>
+              <text x="154" y="96" text-anchor="middle" fill="var(--accent)" font-size="8.5" font-weight="800">ACTIF</text>
+              <text x="66" y="96" text-anchor="middle" fill="var(--ink-muted)" font-size="8.5" font-weight="700">0 W</text>
+              <g id="clock-hand" transform="rotate(90 110 110)">
+                <line x1="110" y1="110" x2="110" y2="32" stroke="var(--accent)" stroke-width="3.5" stroke-linecap="round" />
+                <circle cx="110" cy="32" r="5" fill="var(--accent)" />
+              </g>
+              <circle cx="110" cy="110" r="28" fill="var(--surface)" />
+              <text id="clock-readout" x="110" y="114" text-anchor="middle" fill="var(--ink)" font-size="12.5" font-weight="800">18h00</text>
+            </svg>
+            <input id="clock-slider" type="range" min="0" max="23" value="18" class="range-neu" aria-label="Heure simulée" />
+          </div>
+
+          <div id="clock-note" class="neu-inset" style="padding: 0.85rem 1rem; font-size: 0.8rem; color: var(--ink-muted);">
+            À <strong>18h00</strong>, le serveur est actif. Il s'éteindra automatiquement à minuit.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VUE 4 : ADGUARD HOME -->
+    <section id="view-adguard" class="view">
+      <div class="split-grid">
+        <div class="neu-card panel-pad">
+          <div>
+            <span class="kicker">03 / Sobriété Réseau</span>
+            <h2 class="proj-title">Bouclier AdGuard Home</h2>
+            <p class="proj-desc" style="margin-top: 0.85rem;">
+              Mutualisé sur le même PC recyclé, ce filtre bloque les publicités et traqueurs dès l'entrée de la box Internet pour tous les appareils du foyer, sans rien installer sur les écrans.
+            </p>
+          </div>
+
+          <div class="neu-inset meter-group">
+            <div class="meter-head">
+              <span>Trafic web filtré à l'entrée du réseau</span>
+              <span style="color: var(--accent);">~25 % bloqués avant téléchargement</span>
+            </div>
+            <div class="neu-inset meter-track" style="display:flex;">
+              <div style="width: 75%; background: var(--accent); border-radius: 999px;"></div>
+            </div>
+            <div style="display:flex; justify-content:space-between; font-size:0.72rem; color:var(--ink-muted);">
+              <span>75 % Contenu utile accéléré</span>
+              <span>25 % Publicités & pisteurs supprimés</span>
+            </div>
+          </div>
+
+          <div class="cta-row">
+            <a href="https://github.com/a-turkmen" target="_blank" rel="noopener" class="btn-solid">Voir sur GitHub ↗</a>
+            <button type="button" onclick="switchView('home')" class="neu-btn btn-outline">Retour synthèse ⌂</button>
+          </div>
+        </div>
+
+        <div class="neu-card panel-pad">
+          <div>
+            <span class="kicker">Impact écologique & pratique</span>
+            <ul class="spec-list">
+              <li class="neu-inset spec-item"><span class="spec-bullet">📉</span><span><strong>Bande passante préservée :</strong> Les vidéos et bannières publicitaires ne sont jamais téléchargées.</span></li>
+              <li class="neu-inset spec-item"><span class="spec-bullet">🔋</span><span><strong>Moins de batterie consommée :</strong> Les smartphones et PC exécutent moins de scripts publicitaires.</span></li>
+              <li class="neu-inset spec-item"><span class="spec-bullet">🏠</span><span><strong>Protection globale :</strong> Téléphones, ordinateurs et TV protégés en une seule configuration.</span></li>
+            </ul>
+          </div>
+          <div style="font-size: 0.8rem; color: var(--ink-muted);">
+            Un seul serveur recyclé assure deux usages complémentaires.
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <span>© 2026 Alihan T. — BUT3 Réseaux & Télécommunications</span>
+    <span>Palette 3 couleurs • Web App Statique (&lt; 35 Ko)</span>
   </footer>
 
-  <!-- Modale -->
-  <div id="project-modal" class="modal-backdrop">
-    <div class="modal-box">
-      <button type="button" onclick="closeModal()" aria-label="Fermer" class="modal-close">✕</button>
-      <div><span id="modal-badge" class="badge-pill"></span></div>
-      <h3 id="modal-title" style="font-size:1.45rem; font-weight:700;"></h3>
-      <p id="modal-desc" style="font-size:0.875rem; color:var(--text-muted);"></p>
-      <ul id="modal-points" class="modal-list"></ul>
-      <div class="modal-actions">
-        <button type="button" onclick="closeModal()" class="btn-secondary" style="padding:0.5rem 1rem; font-size:0.875rem;">Fermer</button>
-        <a id="modal-link" href="#" target="_blank" rel="noopener" class="btn-primary" style="padding:0.5rem 1rem; font-size:0.875rem;">Voir le code / guide ↗</a>
-      </div>
-    </div>
-  </div>
-
   <script>
-    const btn = document.getElementById('theme-toggle');
-    const icon = document.getElementById('theme-icon');
-    const html = document.documentElement;
-    btn.addEventListener('click', () => {
-      html.classList.toggle('dark');
-      icon.textContent = html.classList.contains('dark') ? '☀️' : '🌙';
+    // Navigation par onglets (Mode Web App)
+    function switchView(name) {
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('view-' + name).classList.add('active');
+      const activeTab = document.querySelector(`.tab-btn[data-view="${name}"]`);
+      if (activeTab) activeTab.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Mode Clair / Sombre
+    const themeBtn = document.getElementById('theme-btn');
+    themeBtn.addEventListener('click', () => {
+      document.documentElement.classList.toggle('dark');
+      themeBtn.textContent = document.documentElement.classList.contains('dark') ? '☀️' : '🌙';
     });
 
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
-    }, { threshold: 0.12 });
-    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    // Interrupteur Lenovo Avant / Après
+    const swBefore = document.getElementById('sw-before');
+    const swAfter = document.getElementById('sw-after');
+    const lblBoot = document.getElementById('lbl-boot');
+    const barBoot = document.getElementById('bar-boot');
+    const lblBat = document.getElementById('lbl-bat');
+    const barBat = document.getElementById('bar-bat');
 
-    document.querySelectorAll('.counter').forEach(counter => {
-      const target = +counter.dataset.target;
-      const prefix = counter.dataset.prefix || '';
-      const suffix = counter.dataset.suffix || '';
-      let current = 0;
-      const step = Math.max(1, Math.ceil(target / 30));
-      const timer = setInterval(() => {
-        current += step;
-        if (current >= target) { current = target; clearInterval(timer); }
-        counter.textContent = `${prefix}${current}${suffix}`;
-      }, 35);
+    swBefore.addEventListener('click', () => {
+      swBefore.classList.add('on');
+      swAfter.classList.remove('on');
+      lblBoot.textContent = '45 sec (Disque dur d’origine)';
+      barBoot.style.width = '28%';
+      barBoot.style.opacity = '0.45';
+      lblBat.textContent = '~1h30 (GPU actif : 18 W)';
+      barBat.style.width = '25%';
+      barBat.style.opacity = '0.45';
     });
 
-    const btnBefore = document.getElementById('btn-lenovo-before');
-    const btnAfter = document.getElementById('btn-lenovo-after');
-    const bootLabel = document.getElementById('lenovo-boot-label');
-    const bootBar = document.getElementById('lenovo-boot-bar');
-    const batLabel = document.getElementById('lenovo-bat-label');
-    const batBar = document.getElementById('lenovo-bat-bar');
-
-    btnBefore.addEventListener('click', () => {
-      btnBefore.className = 'toggle-btn active-red';
-      btnAfter.className = 'toggle-btn';
-      bootLabel.textContent = '45 secondes (Disque dur lent)';
-      bootLabel.style.color = '#e11d48';
-      bootBar.style.width = '28%';
-      bootBar.style.background = '#f43f5e';
-      batLabel.textContent = '~1h30 (Batterie usée + GPU actif : 18 W)';
-      batLabel.style.color = '#e11d48';
-      batBar.style.width = '25%';
-      batBar.style.background = '#f43f5e';
+    swAfter.addEventListener('click', () => {
+      swAfter.classList.add('on');
+      swBefore.classList.remove('on');
+      lblBoot.textContent = '12 sec (4× plus rapide)';
+      barBoot.style.width = '88%';
+      barBoot.style.opacity = '1';
+      lblBat.textContent = '~6h00 (4 à 8 W)';
+      barBat.style.width = '90%';
+      barBat.style.opacity = '1';
     });
 
-    btnAfter.addEventListener('click', () => {
-      btnAfter.className = 'toggle-btn active-green';
-      btnBefore.className = 'toggle-btn';
-      bootLabel.textContent = '12 secondes (4x plus rapide)';
-      bootLabel.style.color = '';
-      bootBar.style.width = '88%';
-      bootBar.style.background = '#10b981';
-      batLabel.textContent = '~6 heures (Conso : 4 à 8 W)';
-      batLabel.style.color = '';
-      batBar.style.width = '90%';
-      batBar.style.background = '#14b8a6';
-    });
-
-    const ticksGroup = document.getElementById('clock-ticks');
+    // Horloge Circulaire 24h
+    const ticks = document.getElementById('clock-ticks');
     for (let i = 0; i < 24; i++) {
       const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
       line.setAttribute('x1', '110');
-      line.setAttribute('y1', i % 6 === 0 ? '22' : '25');
+      line.setAttribute('y1', i % 6 === 0 ? '20' : '24');
       line.setAttribute('x2', '110');
-      line.setAttribute('y2', '31');
-      line.setAttribute('stroke', i % 6 === 0 ? '#f8fafc' : '#64748b');
-      line.setAttribute('stroke-width', i % 6 === 0 ? '2' : '1.2');
+      line.setAttribute('y2', '30');
+      line.setAttribute('stroke', 'var(--ink-muted)');
+      line.setAttribute('stroke-width', i % 6 === 0 ? '2' : '1');
       line.setAttribute('transform', `rotate(${i * 15} 110 110)`);
-      ticksGroup.appendChild(line);
+      ticks.appendChild(line);
     }
 
-    const slider = document.getElementById('valheim-hour-slider');
-    const clockSvg = document.getElementById('valheim-clock');
+    const clockSlider = document.getElementById('clock-slider');
+    const clockSvg = document.getElementById('clock-svg');
     const clockHand = document.getElementById('clock-hand');
-    const clockCenterTime = document.getElementById('clock-center-time');
-    const badge = document.getElementById('valheim-status-badge');
-    const desc = document.getElementById('valheim-status-desc');
+    const clockReadout = document.getElementById('clock-readout');
+    const clockBadge = document.getElementById('clock-badge');
+    const clockNote = document.getElementById('clock-note');
 
-    function updateClock(h) {
-      const hourStr = String(h).padStart(2, '0') + 'h00';
-      const mappedAngle = h >= 12 ? (h - 12) * 15 : 180 + h * 15;
-      clockHand.setAttribute('transform', `rotate(${mappedAngle} 110 110)`);
-      clockCenterTime.textContent = hourStr;
-      const handLine = clockHand.querySelector('line');
-      const handDot = clockHand.querySelector('circle');
+    function setHour(h) {
+      const str = String(h).padStart(2, '0') + 'h00';
+      const deg = h >= 12 ? (h - 12) * 15 : 180 + h * 15;
+      clockHand.setAttribute('transform', `rotate(${deg} 110 110)`);
+      clockReadout.textContent = str;
       if (h >= 12) {
-        handLine.setAttribute('stroke', '#34d399');
-        handDot.setAttribute('fill', '#10b981');
-        badge.textContent = `⚡ En ligne (${hourStr})`;
-        badge.style.background = 'rgba(16,185,129,0.2)';
-        badge.style.color = '#6ee7b7';
-        desc.innerHTML = `À <strong>${hourStr}</strong>, le serveur est actif et prêt pour les joueurs. Il s'éteindra automatiquement à minuit.`;
+        clockHand.style.opacity = '1';
+        clockBadge.textContent = `⚡ En ligne (${str})`;
+        clockNote.innerHTML = `À <strong>${str}</strong>, le serveur est actif. Il s'éteindra automatiquement à minuit.`;
       } else {
-        handLine.setAttribute('stroke', '#94a3b8');
-        handDot.setAttribute('fill', '#64748b');
-        badge.textContent = `💤 Éteint — 0 W (${hourStr})`;
-        badge.style.background = 'rgba(100,116,139,0.35)';
-        badge.style.color = '#cbd5e1';
-        desc.innerHTML = `À <strong>${hourStr}</strong>, le serveur est complètement éteint (0 W consommé). Il redémarrera seul à 12h00.`;
+        clockHand.style.opacity = '0.45';
+        clockBadge.textContent = `💤 Veille 0 W (${str})`;
+        clockNote.innerHTML = `À <strong>${str}</strong>, le serveur est éteint (0 W consommé). Réveil automatique à 12h00.`;
       }
     }
-    updateClock(18);
-    slider.addEventListener('input', (e) => updateClock(parseInt(e.target.value, 10)));
-    clockSvg.addEventListener('click', (e) => {
-      const rect = clockSvg.getBoundingClientRect();
-      let deg = Math.atan2(e.clientY - rect.top - rect.height / 2, e.clientX - rect.left - rect.width / 2) * (180 / Math.PI) + 90;
+    setHour(18);
+    clockSlider.addEventListener('input', e => setHour(parseInt(e.target.value, 10)));
+    clockSvg.addEventListener('click', e => {
+      const r = clockSvg.getBoundingClientRect();
+      let deg = Math.atan2(e.clientY - r.top - r.height / 2, e.clientX - r.left - r.width / 2) * (180 / Math.PI) + 90;
       if (deg < 0) deg += 360;
       const step = Math.round(deg / 15) % 24;
       const h = step < 12 ? step + 12 : step - 12;
-      slider.value = h;
-      updateClock(h);
+      clockSlider.value = h;
+      setHour(h);
     });
-
-    const modalData = {
-      lenovo: {
-        badge: '💻 Coulisses — Reconditionnement PC',
-        title: 'Comment doubler l’autonomie d’un PC de 2017 ?',
-        desc: 'Le secret ne réside pas uniquement dans le changement de batterie, mais dans l’élimination des composants qui consomment inutilement.',
-        points: [
-          '🔧 <strong>Ouverture & nettoyage :</strong> Remplacement de la pâte thermique sèche (-10 °C sur le processeur) et passage à 8 Go de RAM + SSD.',
-          '🔌 <strong>Coupure électrique du GPU NVIDIA :</strong> La carte graphique dédiée est déconnectée au démarrage pour laisser travailler uniquement la puce Intel basse consommation.',
-          '📊 <strong>Mesure réelle :</strong> La consommation globale tombe autour de 8 W en bureautique avec Wi-Fi et clavier Bluetooth actifs.'
-        ],
-        link: 'https://github.com/a-turkmen/lenovo-ideapad-320-linux-upgrade'
-      },
-      valheim: {
-        badge: '🛡️ Coulisses — Serveur Recyclé',
-        title: 'Un ancien PC de salle de TP transformé en serveur',
-        desc: 'Récupéré lors du renouvellement du parc de l’IUT, ce Dell OptiPlex 3020 tourne sans écran ni clavier.',
-        points: [
-          '♻️ <strong>Zéro achat de matériel :</strong> Réutilisation d’une machine de 2014 destinée au recyclage.',
-          '⏰ <strong>Automatisation complète :</strong> Extinction automatique à minuit et réveil matériel programmé dans la carte mère à midi.',
-          '🔒 <strong>Sécurité maîtrisée :</strong> Seul le port du jeu est ouvert vers l’extérieur, le reste du réseau domestique est totalement isolé.'
-        ],
-        link: 'https://github.com/a-turkmen/valheim-optiplex-server'
-      },
-      adguard: {
-        badge: '🌐 Coulisses — Filtrage Réseau',
-        title: 'Un bouclier invisible pour toute la maison',
-        desc: 'AdGuard Home agit comme un aiguilleur intelligent à l’entrée de la box Internet.',
-        points: [
-          '🚫 <strong>Blocage à la source :</strong> Lorsqu’un site tente de charger une publicité ou un pisteur, le serveur bloque la demande avant même le téléchargement.',
-          '🔋 <strong>Gain d’énergie & de vitesse :</strong> Moins de scripts exécutés sur les téléphones et ordinateurs du foyer.',
-          '⚙️ <strong>Mutualisation :</strong> Tourne en arrière-plan sur le même PC recyclé sans ralentir le serveur de jeu.'
-        ],
-        link: 'https://github.com/a-turkmen'
-      }
-    };
-
-    const modal = document.getElementById('project-modal');
-    function openModal(key) {
-      const data = modalData[key];
-      document.getElementById('modal-badge').textContent = data.badge;
-      document.getElementById('modal-title').textContent = data.title;
-      document.getElementById('modal-desc').textContent = data.desc;
-      document.getElementById('modal-points').innerHTML = data.points.map(p => `<li style="display:flex; gap:0.5rem;"><span>•</span><span>${p}</span></li>`).join('');
-      document.getElementById('modal-link').href = data.link;
-      modal.classList.add('open');
-    }
-    function closeModal() { modal.classList.remove('open'); }
-    modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
   </script>
 </body>
 </html>
