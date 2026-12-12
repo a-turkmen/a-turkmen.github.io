@@ -308,7 +308,7 @@
 
     <nav class="nav-tabs" aria-label="Navigation principale">
       <button type="button" class="tab-btn active" data-view="home" onclick="switchView('home')">
-        <span>⌂</span><span>Synthèse</span>
+        <span>👤</span><span>Profil</span>
       </button>
       <button type="button" class="tab-btn" data-view="lenovo" onclick="switchView('lenovo')">
         <span>💻</span><span>Lenovo 2017</span>
@@ -328,43 +328,52 @@
   </header>
 
   <main>
-    <!-- VUE 1 : SYNTHÈSE / ACCUEIL -->
+    <!-- VUE 1 : PROFIL & PARCOURS -->
     <section id="view-home" class="view active">
       <div class="split-grid">
         <div class="neu-card panel-pad">
           <div>
-            <span class="kicker">BUT3 Réseaux & Télécoms • Green IT</span>
-            <h1 class="editorial-title">Prolonger la vie du matériel.</h1>
+            <span class="kicker">Étudiant en BUT3 Réseaux & Télécommunications</span>
+            <h1 class="editorial-title">Alihan T.</h1>
             <p class="editorial-sub">
-              Plutôt que de remplacer, j'optimise. Trois réalisations concrètes pour transformer d'anciens ordinateurs en outils autonomes, sécurisés et sobres en énergie.
+              Passionné par l'administration système, les réseaux et la sobriété numérique, je m'intéresse à la manière dont on peut concevoir des infrastructures fiables tout en limitant le gaspillage matériel et énergétique.
+            </p>
+            <p class="proj-desc" style="margin-top: -0.75rem;">
+              À travers mes études en <strong>BUT R&amp;T</strong> et mes projets personnels, j'applique une approche pragmatique : comprendre le fonctionnement matériel et logiciel en profondeur pour prolonger la durée de vie des équipements existants.
             </p>
           </div>
           <div class="cta-row">
-            <button type="button" onclick="switchView('lenovo')" class="btn-solid">Explorer les projets →</button>
-            <a href="https://github.com/a-turkmen" target="_blank" rel="noopener" class="neu-btn btn-outline">Dépôts GitHub ↗</a>
+            <button type="button" onclick="switchView('lenovo')" class="btn-solid">Découvrir mes 3 projets →</button>
+            <a href="https://github.com/a-turkmen" target="_blank" rel="noopener" class="neu-btn btn-outline">Profil GitHub ↗</a>
           </div>
         </div>
 
         <div class="neu-card panel-pad">
           <div>
-            <span class="kicker">Chiffres clés mesurés</span>
-            <div class="kpi-grid">
-              <div class="neu-inset kpi-box">
-                <div class="kpi-val">2 PC</div>
-                <div class="kpi-lbl">Revalorisés au lieu d'être jetés</div>
-              </div>
-              <div class="neu-inset kpi-box">
-                <div class="kpi-val">-50 %</div>
-                <div class="kpi-lbl">D'électricité sur le serveur</div>
-              </div>
-              <div class="neu-inset kpi-box">
-                <div class="kpi-val">~6 h</div>
-                <div class="kpi-lbl">D'autonomie sur un portable de 2017</div>
-              </div>
-              <div class="neu-inset kpi-box">
-                <div class="kpi-val">~25 %</div>
-                <div class="kpi-lbl">De publicités bloquées à la source</div>
-              </div>
+            <span class="kicker">Parcours &amp; Domaines</span>
+            <ul class="spec-list">
+              <li class="neu-inset spec-item">
+                <span class="spec-bullet">🎓</span>
+                <span><strong>BUT3 Réseaux &amp; Télécoms :</strong> Architecture réseau, sécurité des infrastructures, virtualisation et administration Linux.</span>
+              </li>
+              <li class="neu-inset spec-item">
+                <span class="spec-bullet">🌱</span>
+                <span><strong>Engagement Green IT :</strong> Reconditionnement matériel, optimisation énergétique et auto-hébergement responsable.</span>
+              </li>
+              <li class="neu-inset spec-item">
+                <span class="spec-bullet">🛠️</span>
+                <span><strong>Savoir-faire :</strong> Systèmes Debian/Linux, pare-feu et filtrage réseau, diagnostic matériel et documentation technique.</span>
+              </li>
+            </ul>
+          </div>
+          <div class="kpi-grid" style="margin-top: 0.25rem;">
+            <div class="neu-inset kpi-box" style="padding: 0.9rem 1rem;">
+              <div class="kpi-val" style="font-size: 1.5rem;">2 PC</div>
+              <div class="kpi-lbl">Revalorisés et remis en service</div>
+            </div>
+            <div class="neu-inset kpi-box" style="padding: 0.9rem 1rem;">
+              <div class="kpi-val" style="font-size: 1.5rem;">-50 %</div>
+              <div class="kpi-lbl">D'énergie sur mon serveur</div>
             </div>
           </div>
         </div>
@@ -521,7 +530,7 @@
 
           <div class="cta-row">
             <a href="https://github.com/a-turkmen" target="_blank" rel="noopener" class="btn-solid">Voir sur GitHub ↗</a>
-            <button type="button" onclick="switchView('home')" class="neu-btn btn-outline">Retour synthèse ⌂</button>
+            <button type="button" onclick="switchView('home')" class="neu-btn btn-outline">Retour au profil 👤</button>
           </div>
         </div>
 
